@@ -187,6 +187,35 @@ figcaption{font-size:13px;color:var(--mute);margin-top:12px;line-height:1.6}
 </section>
 
 <style>
+.orig{background:var(--washi);padding-top:0}
+.orig .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(36px,6vw,96px);border-top:1px solid var(--line);padding-top:clamp(56px,7vw,104px)}
+.orig h2{font-size:clamp(30px,3.6vw,48px);font-weight:500;line-height:1.35}
+.orig p{color:var(--soft);max-width:34em}
+.orig p.strong{color:var(--ink);font-family:"Shippori Mincho",serif;font-size:clamp(18px,1.7vw,21px);line-height:1.8}
+@media(max-width:820px){.orig .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band orig" id="original" aria-labelledby="h-orig">
+  <div class="wrap">
+    <div class="rv">
+      <div class="chap"><span lang="ja">原画について</span><span lang="en">On the original</span></div>
+      <h2 id="h-orig"><span lang="ja">原画は、<br><span class="nb">デジタルの中にある。</span></span><span lang="en">The original<br>lives in the digital.</span></h2>
+    </div>
+    <div class="rv">
+      <div lang="ja">
+        <p class="strong">Yusuke Gono の原画は、紙でもキャンバスでもなく、画面の上で描かれたデジタルの一枚です。</p>
+        <p>絵の価値は、絵具や紙そのものにあるのではありません。描いた人の頭の中にしかなかった色とかたちが、はじめて外に現れたこと。そこに価値があります。幾重にも重なる色と、ひらいたかたちは、この作家の中からしか生まれません。</p>
+        <p>ピカソの絵が印刷されて世界中に広まっても、原画の価値が変わらないように。Yusuke Gono にとっての原画は、手の中の画面で生まれたデジタルの作品そのものです。額装された一枚一枚は、その原画から生まれ、作家が世に送り出す作品です。</p>
+      </div>
+      <div lang="en">
+        <p class="strong">Yusuke Gono’s originals are not on paper or canvas. Each is a single digital work, drawn on a screen.</p>
+        <p>A picture’s value was never in the paint or the paper. It lies in colours and forms that existed only in the artist’s mind, appearing in the world for the first time. These layered colours and open forms could come from no one else.</p>
+        <p>A Picasso printed a million times leaves the original untouched. For Yusuke Gono, the original is the digital work born on the screen in his hand; each framed piece is made from that original and sent into the world by the artist.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
 .plate{position:relative;min-height:min(86vh,760px);display:grid;align-items:end;color:var(--onlac);overflow:hidden;background:var(--lac)}
 .plate>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .plate::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,17,13,.1) 30%,rgba(21,17,13,.78))}
@@ -510,6 +539,7 @@ footer .wrap{border-top:1px solid rgba(243,237,227,.12);padding-top:26px;display
     {id:'top',ja:'Yusuke Gono',en:'Yusuke Gono',sja:'表紙',sen:'Cover'},
     {id:'prologue',ja:'はじめに',en:'Prologue',sja:'色が重なり、世界が繋がってゆく',sen:'Colours overlap'},
     {id:'works',ja:'作品',en:'The Works',sja:'重なり合う色と、ひらいたかたち',sen:'Overlapping colour'},
+    {id:'original',ja:'原画について',en:'On the original',sja:'原画は、デジタルの中にある',sen:'The original lives in the digital'},
     {id:'place',ja:'個展',en:'Exhibition',sja:'世界遺産 仁和寺　2026',sen:'Ninnaji Temple, 2026'},
     {id:'film',ja:'展覧会映像',en:'The Film',sja:'16日間の記録',sen:'Sixteen days'},
     {id:'connection',ja:'縁',en:'Connection',sja:'作品の前で、人と人が出会う',sen:'People meet'},
