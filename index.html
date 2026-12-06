@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yusuke Gono</title>
+<meta name="description" content="デジタルアーティスト Yusuke Gono（ごの ゆうすけ）の作品と展覧会。2026年 世界遺産 仁和寺 黒書院にて個展「世界は繋がってゆく」を開催。">
+<meta property="og:title" content="Yusuke Gono — Digital Artist">
+<meta property="og:description" content="世界遺産 仁和寺での個展「世界は繋がってゆく」2026">
+<meta property="og:image" content="https://yusukegono.com/img/hero-poster.jpg"><meta property="og:url" content="https://yusukegono.com/"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion, hushed: an artist's house in a thousand-year-old temple
+   IDEA   an exhibition catalogue bound in lacquer and gold leaf: dark covers, white pages, one vermilion thread
+   PICTURE the exhibition film itself, cinemascope, running behind the name
+   COLOUR lacquer #15110d, white pages, fusuma gold #b8915a, vermilion #e2452b (the artist's own orange)
+   TYPE   Shippori Mincho (titles) + Zen Kaku Gothic New (text)
+   LAYOUT laptop: full-bleed film with the name in its lower-left corner; phone: film band, name beneath */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#100d0a);--ink:light-dark(#1a1511,#efe9df);--mute:light-dark(#6b6157,#a99e90);--line:light-dark(#e6ded2,#2c2520);--lac:#15110d;--gold:#b8915a;--red:#e2452b;--paper:light-dark(#f6f1e8,#1a1511)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.9 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:700;line-height:1.15;letter-spacing:-.01em;margin:0;text-wrap:balance}
+.band{padding-block:clamp(56px,8vw,120px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+body.en [lang=ja],body:not(.en) [lang=en]{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:fixed;inset:0 0 auto;z-index:10;display:flex;align-items:center;gap:20px;padding:14px max(5vw,16px);color:#f3ede3;background:linear-gradient(rgba(21,17,13,.72),rgba(21,17,13,0));transition:background .3s}
+.nav.solid{background:rgba(21,17,13,.94)}
+.brand{font-family:"Shippori Mincho",serif;font-size:18px;text-decoration:none;margin-right:auto;white-space:nowrap}
+.nav ul{display:flex;gap:clamp(12px,2vw,28px);list-style:none;margin:0;padding:0;font-size:14px}
+.nav ul a{text-decoration:none;opacity:.86}.nav ul a:hover{opacity:1}
+.lang{display:flex;border:1px solid rgba(243,237,227,.4);border-radius:99px;overflow:hidden}
+.lang button{all:unset;cursor:pointer;font-size:13px;padding:6px 12px;min-height:32px;display:grid;place-items:center}
+.lang button[aria-pressed=true]{background:#f3ede3;color:var(--lac)}
+.lang button:focus-visible{outline:2px solid var(--red)}
+@media(max-width:760px){.nav ul{display:none}}
+</style>
+<nav class="nav" id="nav" aria-label="サイト内">
+  <a class="brand" href="#top">Yusuke Gono</a>
+  <ul>
+    <li><a href="#film"><span lang="ja">映像</span><span lang="en">Film</span></a></li>
+    <li><a href="#works"><span lang="ja">作品</span><span lang="en">Works</span></a></li>
+    <li><a href="#ninnaji"><span lang="ja">仁和寺展</span><span lang="en">Ninnaji 2026</span></a></li>
+    <li><a href="#artist"><span lang="ja">作家</span><span lang="en">Artist</span></a></li>
+    <li><a href="#contact"><span lang="ja">お問い合わせ</span><span lang="en">Contact</span></a></li>
+  </ul>
+  <div class="lang" role="group" aria-label="Language"><button id="bJa" aria-pressed="true">JP</button><button id="bEn" aria-pressed="false">EN</button></div>
+</nav>
+
+<style>
+.hero{position:relative;background:var(--lac);color:#f3ede3;min-height:min(100svh,940px);display:grid;align-items:end;overflow:hidden}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,17,13,.05) 40%,rgba(21,17,13,.82))}
+.hero .copy{position:relative;z-index:1;padding:0 max(5vw,16px) clamp(40px,7vw,96px);max-width:1240px;width:100%;margin-inline:auto}
+.hero h1{font-size:clamp(48px,9vw,120px);line-height:1;font-weight:500}
+.hero .role{font-size:clamp(15px,1.6vw,18px);margin:14px 0 28px;color:#e8dfd1}
+.hero .now{display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px 18px;border-top:1px solid rgba(243,237,227,.35);padding-top:18px;font-size:15px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 22px;border-radius:99px;background:var(--red);color:#fff;text-decoration:none;font-weight:500;white-space:nowrap}
+.btn:hover{background:#c93a22}.btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.btn.ghost{background:transparent;border:1px solid currentColor;color:inherit}
+</style>
+<header class="hero" id="top">
+  <img class="poster" src="img/hero-poster.jpg" alt="">
+  <video id="heroVid" src="media/hero.mp4" poster="img/hero-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+  <div class="copy">
+    <h1>Yusuke Gono</h1>
+    <p class="role"><span lang="ja">デジタルアーティスト</span><span lang="en">Digital artist</span></p>
+    <div class="now">
+      <span lang="ja">個展「世界は繋がってゆく」世界遺産 仁和寺 黒書院　2026.11.21 — 12.06</span>
+      <span lang="en">Solo exhibition “The World Keeps Coming Together”, Ninnaji Temple (UNESCO World Heritage), 21 Nov – 6 Dec 2026</span>
+      <a class="btn" href="#film">▶ <span lang="ja">展覧会映像を見る</span><span lang="en">Watch the film</span></a>
+    </div>
+  </div>
+</header>
+
+<style>
+.intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,6vw,96px);align-items:center}
+.intro h2{font-size:clamp(30px,4vw,48px);margin-bottom:28px}
+.intro p{margin:0 0 1.2em;max-width:36em}
+.intro figure{margin:0}
+.intro img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.intro figcaption{font-size:13px;color:var(--mute);margin-top:10px}
+@media(max-width:760px){.intro{grid-template-columns:1fr}}
+</style>
+<section class="band" aria-labelledby="stTitle">
+  <div class="wrap intro">
+    <div>
+      <h2 id="stTitle"><span lang="ja">色が重なり、<br>世界が繋がってゆく。</span><span lang="en">Colours overlap,<br>and the world connects.</span></h2>
+      <div lang="ja">
+        <p>Yusuke Gonoは、スマートフォンとタブレットで描くデジタルアーティストです。美術の専門教育は受けず、20歳の頃に描き始めました。</p>
+        <p>コーヒー、小説、自然、宇宙。日々の好奇心から生まれる色とかたちは、見る人それぞれの解釈によって、はじめて完成します。作品と人、人と人が出会うことで、世界は少しずつ繋がってゆく。それが制作の中心にある考えです。</p>
+      </div>
+      <div lang="en">
+        <p>Yusuke Gono is a digital artist who draws on a smartphone and a tablet. Self-taught, he began painting at around twenty.</p>
+        <p>Coffee, novels, nature, outer space: the colours and forms that grow from everyday curiosity are completed only by each viewer’s own reading. As works meet people, and people meet each other, the world connects a little more. That idea sits at the centre of his practice.</p>
+      </div>
+      <a class="btn ghost" href="#artist"><span lang="ja">作家について</span><span lang="en">About the artist</span></a>
+    </div>
+    <figure>
+      <img src="img/yusuke-easels.jpg" alt="仁和寺 黒書院で、イーゼルに掛けた2点の作品の間に立つYusuke Gono" loading="lazy">
+      <figcaption><span lang="ja">仁和寺 黒書院にて、2026年</span><span lang="en">At the Kuroshoin, Ninnaji, 2026</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+.film{background:var(--lac);color:#f3ede3}
+.film .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:28px}
+.film h2{font-size:clamp(30px,4vw,48px)}
+.film .head p{margin:0;color:#c9bfb1;max-width:34em}
+.player{position:relative;background:#000;aspect-ratio:16/9}
+.player video{width:100%;height:100%}
+.film .meta{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:16px;font-size:14px;color:#c9bfb1}
+</style>
+<section class="band film" id="film" aria-labelledby="filmTitle">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="filmTitle"><span lang="ja">展覧会映像</span><span lang="en">Exhibition film</span></h2>
+      <p><span lang="ja">千年を超える寺の空間に、色彩の作品が置かれた16日間。場、作品、そして人の縁を記録しました。</span><span lang="en">Sixteen days of colour inside a temple more than a thousand years old: the place, the works, and the people they brought together.</span></p>
+    </div>
+    <div class="player"><video controls preload="none" playsinline poster="img/film-poster.jpg" src="media/film-720.mp4"><a href="media/film-720.mp4">映像を開く</a></video></div>
+    <div class="meta"><span>Yusuke Gono Exhibition「世界は繋がってゆく」</span><span>1:45</span><span><span lang="ja">世界遺産 仁和寺 御殿 黒書院</span><span lang="en">Kuroshoin, Ninnaji Temple, Kyoto</span></span></div>
+  </div>
+</section>
+
+<style>
+.works .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:28px}
+.works h2{font-size:clamp(30px,4vw,48px)}
+.ctrl{display:flex;gap:8px}
+.ctrl button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:18px;cursor:pointer}
+.ctrl button:hover{border-color:var(--ink)}.ctrl button:focus-visible{outline:2px solid var(--red)}
+.rail{display:flex;gap:clamp(12px,2vw,24px);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.rail figure{flex:0 0 clamp(240px,30vw,400px);margin:0;scroll-snap-align:start}
+.rail img{width:100%;aspect-ratio:2/3;object-fit:cover;background:var(--paper)}
+.rail figcaption{padding-top:12px;font-size:14px;line-height:1.6}
+.rail figcaption b{display:block;font-family:"Shippori Mincho",serif;font-size:17px;font-weight:500}
+.rail figcaption span.s{color:var(--mute)}
+</style>
+<section class="band works" id="works" aria-labelledby="worksTitle">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="worksTitle"><span lang="ja">作品</span><span lang="en">Works</span></h2>
+      <div class="ctrl"><button id="prev" aria-label="前へ">←</button><button id="next" aria-label="次へ">→</button></div>
+    </div>
+    <div class="rail" id="rail" tabindex="0" aria-label="作品ギャラリー"></div>
+  </div>
+</section>
+
+<style>
+.ninnaji{background:var(--paper)}
+.nj{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,72px)}
+.nj h2{font-size:clamp(30px,4vw,48px);margin-bottom:24px}
+.nj dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 20px;margin:28px 0 0;font-size:15px;border-top:1px solid var(--line);padding-top:20px}
+.nj dt{color:var(--mute)}.nj dd{margin:0}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.grid img{width:100%;height:100%;object-fit:cover}
+.g1{grid-column:span 4;grid-row:span 2;aspect-ratio:4/3}.g2,.g3{grid-column:span 2}.g4,.g5,.g6{grid-column:span 2;aspect-ratio:3/4}
+@media(max-width:860px){.nj{grid-template-columns:1fr}}
+</style>
+<section class="band ninnaji" id="ninnaji" aria-labelledby="njTitle">
+  <div class="wrap nj">
+    <div>
+      <h2 id="njTitle"><span lang="ja">個展「世界は繋がってゆく」</span><span lang="en">“The World Keeps Coming Together”</span></h2>
+      <p lang="ja">世界遺産・仁和寺の御殿にある黒書院を会場に、デジタルで描いた色彩の作品を、襖絵と畳の空間に展示しました。昼は障子越しの光、夕方以降は照明のもとで、同じ作品が違う表情を見せました。御室流の生け花との共演も実現しています。</p>
+      <p lang="en">Held in the Kuroshoin hall of the Goten palace at Ninnaji, a UNESCO World Heritage temple, the show set digital colour works among painted sliding doors and tatami. Daylight through shoji by day and gallery light after dusk gave each work two faces, shown alongside ikebana by the Omuro school.</p>
+      <dl>
+        <dt lang="ja">会期</dt><dt lang="en">Dates</dt><dd>2026.11.21 — 12.06</dd>
+        <dt lang="ja">会場</dt><dt lang="en">Venue</dt><dd><span lang="ja">仁和寺 御殿「黒書院」 京都市右京区御室大内33</span><span lang="en">Kuroshoin, Goten, Ninnaji Temple, 33 Omuro-Ouchi, Ukyo-ku, Kyoto</span></dd>
+        <dt lang="ja">展示</dt><dt lang="en">Format</dt><dd><span lang="ja">額装作品（卓上・イーゼル・畳置き）、作品の販売</span><span lang="en">Framed works on tables, easels and tatami; works offered for sale</span></dd>
+      </dl>
+    </div>
+    <div class="grid">
+      <img class="g1" src="img/room-visitors.jpg" alt="黒書院の卓上に並ぶ作品と、奥で作品を見る来場者の後ろ姿" loading="lazy">
+      <img class="g2" src="img/table-works.jpg" alt="襖の前の卓上に並ぶ作品" loading="lazy" style="aspect-ratio:3/2">
+      <img class="g3" src="img/table-fusuma.jpg" alt="襖越しに見える作品と来場者" loading="lazy" style="aspect-ratio:3/2">
+      <img class="g4" src="img/night-ikebana.jpg" alt="夜の黒書院、御室流の生け花と作品" loading="lazy">
+      <img class="g5" src="img/view-pillar.jpg" alt="柱越しに見る展示室" loading="lazy">
+      <img class="g6" src="img/table-light.jpg" alt="陽の差す丸卓に置かれた作品「世界は繋がってゆく」" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<style>
+.artist{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,6vw,96px);align-items:start}
+.artist img{width:100%;aspect-ratio:2/3;object-fit:cover}
+.artist h2{font-size:clamp(30px,4vw,48px);margin-bottom:8px}
+.artist .kana{color:var(--mute);margin:0 0 28px}
+.artist h3{font-size:20px;margin:36px 0 10px}
+.artist p{max-width:36em;margin:0 0 1em}
+.facts{list-style:none;padding:0;margin:28px 0 0;border-top:1px solid var(--line)}
+.facts li{display:grid;grid-template-columns:7em minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.facts li span:first-child{color:var(--mute)}
+@media(max-width:760px){.artist{grid-template-columns:1fr}.artist img{aspect-ratio:4/5}}
+</style>
+<section class="band" id="artist" aria-labelledby="arTitle">
+  <div class="wrap artist">
+    <img src="img/yusuke-engawa.jpg" alt="仁和寺の回廊の縁に腰かけ、作品「Morning contact」を手に微笑むYusuke Gono" loading="lazy">
+    <div>
+      <h2 id="arTitle">Yusuke Gono</h2>
+      <p class="kana"><span lang="ja">ごの ゆうすけ ／ デジタルアーティスト</span><span lang="en">Digital artist</span></p>
+      <div lang="ja">
+        <p>幼少期を海外で過ごし、大学では哲学を学ぶ。現在はカフェで働きながら制作を続けている。</p>
+        <p>20歳の頃、言葉で話すことが難しくなった時期に絵を描き始めた。最初の道具はスマートフォン。のちにタブレットへ移り、美術教育を受けないまま独自の色とかたちを育ててきた。</p>
+        <h3>描くこと</h3>
+        <p>コーヒー、小説、自然、宇宙。身の回りの好奇心が、そのまま色になる。完成した絵をどう受け取るかは、見る人に委ねている。誰かの解釈が加わったとき、作品ははじめて世界と繋がるからだ。</p>
+      </div>
+      <div lang="en">
+        <p>Raised partly overseas, he studied philosophy at university and now paints while working at a café.</p>
+        <p>He began drawing at about twenty, at a time when speaking had become difficult. His first tool was a smartphone, later a tablet; without formal art training he has grown a language of colour and form entirely his own.</p>
+        <h3>On painting</h3>
+        <p>Coffee, novels, nature, outer space: everyday curiosity turns directly into colour. How a finished picture is received he leaves to the viewer, because a work only connects with the world once someone else’s reading joins it.</p>
+      </div>
+      <ul class="facts">
+        <li><span lang="ja">画材</span><span lang="en">Medium</span><span lang="ja">スマートフォン、タブレットによるデジタルペインティング</span><span lang="en">Digital painting on smartphone and tablet</span></li>
+        <li><span lang="ja">個展</span><span lang="en">Solo show</span><span lang="ja">2026「世界は繋がってゆく」世界遺産 仁和寺 黒書院（京都）</span><span lang="en">2026 “The World Keeps Coming Together”, Kuroshoin, Ninnaji Temple, Kyoto</span></li>
+        <li><span>Instagram</span><a href="https://www.instagram.com/gonoyusuke/" target="_blank" rel="noopener">@gonoyusuke</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{background:var(--lac);color:#f3ede3}
+.ct{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(32px,6vw,96px);align-items:end}
+.ct h2{font-size:clamp(32px,5vw,60px);margin-bottom:20px}
+.ct p{color:#d6ccbe;max-width:34em;margin:0}
+.ct ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.ct li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;border-bottom:1px solid rgba(243,237,227,.22);padding-bottom:12px;font-size:15px}
+.ct .btn{margin-top:28px}
+@media(max-width:760px){.ct{grid-template-columns:1fr}}
+footer{background:var(--lac);color:#9d9283;font-size:13px;padding:0 max(5vw,16px) 40px}
+footer .wrap{border-top:1px solid rgba(243,237,227,.14);padding-top:24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+</style>
+<section class="band contact" id="contact" aria-labelledby="ctTitle">
+  <div class="wrap ct">
+    <div>
+      <h2 id="ctTitle"><span lang="ja">作品と出会う場を、<br>ともにつくる。</span><span lang="en">Let’s make a place<br>for the work together.</span></h2>
+      <p lang="ja">作品のご購入、展覧会・ギャラリーでの展示、空間のためのアートワーク、コラボレーションのご相談を承っています。</p>
+      <p lang="en">For acquisitions, exhibitions, artwork for spaces and collaborations, please get in touch.</p>
+      <a class="btn" href="https://www.instagram.com/gonoyusuke/" target="_blank" rel="noopener"><span lang="ja">Instagramで問い合わせる</span><span lang="en">Message on Instagram</span></a>
+    </div>
+    <ul>
+      <li><span lang="ja">作品のご購入</span><span lang="en">Acquisitions</span><span>Original / Print</span></li>
+      <li><span lang="ja">展示のご依頼</span><span lang="en">Exhibitions</span><span>Gallery / Space</span></li>
+      <li><span lang="ja">制作のご依頼</span><span lang="en">Commissions</span><span>Artwork / Collaboration</span></li>
+      <li><span>Instagram</span><span>@gonoyusuke</span></li>
+    </ul>
+  </div>
+</section>
+<footer><div class="wrap"><span>© 2026 Yusuke Gono</span><span><span lang="ja">掲載作品・写真・映像の無断転載を禁じます</span><span lang="en">All works, photographs and film © Yusuke Gono</span></span></div></footer>
+
+<script>
+{
+  const works=[
+    {img:"img/table-light.jpg",ja:"世界は繋がってゆく",en:"The World Keeps Coming Together",y:"2025",sja:"展覧会タイトル作品",sen:"Title work of the exhibition"},
+    {img:"img/yusuke-easels.jpg",ja:"イーゼルの2点",en:"Two works on easels",y:"",sja:"仁和寺 黒書院の一室",sen:"A room in the Kuroshoin"},
+    {img:"img/night-red.jpg",ja:"赤と黒の作品",en:"Work in red and black",y:"",sja:"夜間の展示より",sen:"Evening installation"},
+    {img:"img/tatami-blue.jpg",ja:"畳に置かれた青の作品",en:"Blue works on tatami",y:"",sja:"縁側の間",sen:"Room by the veranda"},
+    {img:"img/room-fusuma.jpg",ja:"襖絵と作品",en:"Works among painted doors",y:"",sja:"黒書院の卓上展示",sen:"Table display, Kuroshoin"},
+    {img:"img/yusuke-hall.jpg",ja:"展示室にて",en:"In the hall",y:"",sja:"卓上展示と作家",sen:"The artist with the table display"}
+  ];
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const rail=document.getElementById('rail');
+  rail.innerHTML=works.map(w=>`<figure><img src="${esc(w.img)}" alt="${esc(w.ja)}" loading="lazy"><figcaption><b><span lang="ja">${esc(w.ja)}</span><span lang="en">${esc(w.en)}</span></b><span class="s"><span lang="ja">${esc(w.sja)}</span><span lang="en">${esc(w.sen)}</span>${w.y?' · '+esc(w.y):''}</span></figcaption></figure>`).join('');
+  const step=d=>{const f=rail.querySelector('figure');const w=f?f.getBoundingClientRect().width+20:300;rail.scrollBy({left:d*w,behavior:'smooth'})};
+  document.getElementById('prev').addEventListener('click',()=>step(-1));
+  document.getElementById('next').addEventListener('click',()=>step(1));
+  rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+  const bJa=document.getElementById('bJa'),bEn=document.getElementById('bEn');
+  const setLang=l=>{document.body.classList.toggle('en',l==='en');document.documentElement.lang=l;bJa.setAttribute('aria-pressed',l==='ja');bEn.setAttribute('aria-pressed',l==='en');try{localStorage.setItem('yg-lang',l)}catch(e){}};
+  bJa.addEventListener('click',()=>setLang('ja'));bEn.addEventListener('click',()=>setLang('en'));
+  let saved='ja';try{saved=localStorage.getItem('yg-lang')||'ja'}catch(e){}
+  setLang(saved);
+  const nav=document.getElementById('nav');
+  const onScroll=()=>nav.classList.toggle('solid',window.scrollY>window.innerHeight*.6);
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  const hv=document.getElementById('heroVid');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){hv.removeAttribute('autoplay');hv.pause()}
+}
+</script>
+</body>
+</html>
