@@ -24,7 +24,7 @@
    COLOUR  near-black throughout; every colour on the page is cast by a painting. One light chapter at the end
    TYPE    Hanken Grotesk + Noto Sans JP, two weights
    LAYOUT  work capped to one screen, a wall-label line beneath it */
-:root{--ink:#0b0b0d;--paper:#f6f4f0;--on:#fff;--dim:rgba(255,255,255,.62);--line:rgba(255,255,255,.16);--gut:max(4.5vw,22px);--max:1480px;--nav:60px}
+:root{--ink:#0b0b0d;--paper:#f6f4f0;--on:#fff;--dim:rgba(255,255,255,.62);--line:rgba(255,255,255,.16);--gut:clamp(24px,4.5vw,80px);--max:1480px;--nav:60px}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:var(--nav);background:var(--ink)}
 body{background:var(--ink);color:var(--on);font:400 15px/1.7 "Hanken Grotesk","Noto Sans JP","Hiragino Sans",sans-serif;font-feature-settings:"palt";-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -54,14 +54,14 @@ body.en [lang=ja],body:not(.en) [lang=en]{display:none!important}
   background:radial-gradient(closest-side,rgba(var(--c),.30),rgba(var(--c),.10) 45%,transparent 72%)}
 
 /* opening */
-.open{min-height:78svh;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--nav) + 5vh) 0 4vh}
-.open h1{font-size:clamp(54px,11.5vw,186px);font-weight:400;letter-spacing:-.04em;line-height:.9}
+.open{min-height:78svh;display:flex;flex-direction:column;justify-content:center;padding-block:calc(var(--nav) + 5vh) 4vh}
+.open h1{font-size:clamp(42px,11vw,186px);font-weight:400;letter-spacing:-.04em;line-height:.9}
 .cue{margin-top:auto;padding-top:5vh;font-size:12px;letter-spacing:.22em;color:var(--dim);display:flex;align-items:center;gap:13px}
 .cue::after{content:"";width:46px;height:1px;background:currentColor;animation:slide 2.6s ease-in-out infinite}
 @keyframes slide{0%{transform:scaleX(0);transform-origin:left}45%{transform:scaleX(1);transform-origin:left}55%{transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
 
 /* a work */
-.w{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--nav) + 5vh) 0 6vh}
+.w{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-block:calc(var(--nav) + 5vh) 6vh}
 .w .in{width:fit-content;max-width:100%;margin-inline:auto}
 .w img{max-height:71svh;width:auto;max-width:100%;object-fit:contain;box-shadow:0 44px 96px -34px rgba(0,0,0,.9)}
 .w button{all:unset;cursor:zoom-in;display:block;max-width:100%}
@@ -69,12 +69,12 @@ body.en [lang=ja],body:not(.en) [lang=en]{display:none!important}
 .w h2{font-size:clamp(18px,2.05vw,31px);font-weight:400;line-height:1.38;letter-spacing:-.01em;max-width:24em}
 .w .alt{display:block;font-size:clamp(12.5px,1.05vw,15px);color:var(--dim);line-height:1.5;margin-top:7px;letter-spacing:0}
 .w .yr{font-size:clamp(13px,1.1vw,15px);font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--dim)}
-@media(max-width:760px){.w{min-height:auto;padding:13vh 0 11vh}.w img{max-height:58svh}.w .label{flex-direction:column;align-items:flex-start;gap:7px}}
+@media(max-width:760px){.w{min-height:auto;padding-block:13vh 11vh}.w img{max-height:58svh}.w .label{flex-direction:column;align-items:flex-start;gap:7px}}
 html.js .w .in{opacity:0;transform:translateY(26px);transition:opacity 1s cubic-bezier(.2,.7,.25,1),transform 1s cubic-bezier(.2,.7,.25,1)}
 html.js .w.seen .in,html.js body.nomo .w .in{opacity:1;transform:none}
 
 /* chapter rule */
-.era{display:flex;align-items:center;gap:20px;padding:clamp(36px,7vh,84px) 0 0;font-size:13px;letter-spacing:.18em;color:var(--dim);font-variant-numeric:tabular-nums}
+.era{display:flex;align-items:center;gap:20px;padding-block:clamp(36px,7vh,84px) 0;font-size:13px;letter-spacing:.18em;color:var(--dim);font-variant-numeric:tabular-nums}
 .era::after{content:"";flex:1;height:1px;background:var(--line)}
 
 /* exhibition — the chapter that carries the achievement */
@@ -91,12 +91,11 @@ html.js .w.seen .in,html.js body.nomo .w .in{opacity:1;transform:none}
 .bleed img{width:100%;height:100%;object-fit:cover}
 .trip{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;height:100svh;background:#000}
 .trip img{width:100%;height:100%;object-fit:cover}
-@media(max-width:760px){.trip{grid-template-columns:1fr;height:auto;gap:4px}.trip img{height:70svh}.bleed{height:70svh}
-.reel{min-height:auto;padding:15vh var(--gut) 13vh}}
+@media(max-width:760px){.trip{grid-template-columns:1fr;height:auto;gap:4px}.trip img{height:70svh}.bleed{height:70svh}}
 .reel{position:relative;min-height:100svh;display:grid;place-items:center;padding:calc(var(--nav) + 8vh) var(--gut) 10vh;background:#000}
-.reel .box{position:relative;width:min(1480px,100%);aspect-ratio:16/9;overflow:hidden;background:#000}
+.reel .box{position:relative;width:min(1480px,100%);aspect-ratio:1920/804;overflow:hidden;background:#000}
 .reel .box img,.reel .box video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.reel .box video{object-fit:contain;z-index:2;display:none}
+.reel .box video{object-fit:cover;z-index:2;display:none}
 .reel.on .box video{display:block}
 .play{position:absolute;inset:0;margin:auto;width:clamp(76px,7.5vw,112px);height:clamp(76px,7.5vw,112px);border-radius:50%;border:1px solid rgba(255,255,255,.8);background:rgba(0,0,0,.2);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);cursor:pointer;display:grid;place-items:center;z-index:3;transition:background .25s,border-color .25s,transform .25s}
 .play::before{content:"";border-left:clamp(20px,2vw,28px) solid #fff;border-top:clamp(12px,1.2vw,17px) solid transparent;border-bottom:clamp(12px,1.2vw,17px) solid transparent;margin-left:9%}
@@ -108,7 +107,7 @@ html.js .w.seen .in,html.js body.nomo .w .in{opacity:1;transform:none}
 
 /* light chapter */
 .light{background:var(--paper);color:#161616}
-.light .sec{padding:clamp(80px,12vh,150px) 0}
+.light .sec{padding-block:clamp(80px,12vh,150px)}
 .light h2{font-size:clamp(26px,3vw,40px);font-weight:400;letter-spacing:-.02em;margin-bottom:clamp(30px,4vh,52px)}
 .bio{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:clamp(34px,5vw,78px);align-items:start}
 .bio p{font-size:16px;line-height:1.95;max-width:38em}
@@ -137,6 +136,11 @@ html.js .w.seen .in,html.js body.nomo .w .in{opacity:1;transform:none}
 .lb .ar:hover{color:#fff}
 .lb .p{left:max(8px,2vw)}.lb .n{right:max(8px,2vw)}
 @media(max-width:640px){.lb .ar{top:auto;bottom:12px;translate:0}.lb .p{left:28%}.lb .n{right:28%}}
+@media(max-width:760px){
+  .reel{min-height:auto;padding:12vh 0 11vh}
+  .reel .box{width:100%}
+  .reel .cap{position:static;padding:14px var(--gut) 0;gap:4px 24px}
+}
 </style>
 </head>
 <body>
@@ -162,7 +166,7 @@ html.js .w.seen .in,html.js body.nomo .w .in{opacity:1;transform:none}
 
 <section class="exh" id="exhibition" aria-labelledby="h-ex">
   <div class="exh-open">
-    <div class="bed" id="bed"><img src="img/film-cover.jpg" alt=""></div>
+    <div class="bed" id="bed"><img src="img/ex-bed.jpg" alt=""></div>
     <div class="in wrap">
       <p class="kick"><span lang="ja">個展　2026</span><span lang="en">Solo exhibition · 2026</span></p>
       <h2 id="h-ex"><span lang="ja">世界は繋がってゆく</span><span lang="en">The World Keeps Coming Together</span></h2>
@@ -178,7 +182,7 @@ html.js .w.seen .in,html.js body.nomo .w .in{opacity:1;transform:none}
 
   <div class="trip">
     <img src="img/ex-easels-1200.jpg" srcset="img/ex-easels-1200.jpg 1200w, img/ex-easels-2400.jpg 2400w" sizes="(max-width:760px) 100vw, 34vw" alt="イーゼルに掛けた2点の作品の間に立つYusuke Gono" loading="lazy">
-    <img src="img/ex-pillar-1200.jpg" srcset="img/ex-pillar-1200.jpg 1200w, img/ex-pillar-2400.jpg 2400w" sizes="(max-width:760px) 100vw, 34vw" alt="柱越しに見る展示室と、作品を見る来場者" loading="lazy">
+    <img src="img/room-fusuma-1600.jpg" srcset="img/room-fusuma-800.jpg 800w, img/room-fusuma-1600.jpg 1600w" sizes="(max-width:760px) 100vw, 34vw" alt="襖の向こうで作品を眺める来場者の後ろ姿" loading="lazy">
     <img src="img/ex-artist-1200.jpg" srcset="img/ex-artist-1200.jpg 1200w, img/ex-artist-2400.jpg 2400w" sizes="(max-width:760px) 100vw, 34vw" alt="卓上に並べた作品を前に話すYusuke Gono" loading="lazy">
   </div>
 
@@ -188,7 +192,7 @@ html.js .w.seen .in,html.js body.nomo .w .in{opacity:1;transform:none}
 
   <div class="reel" id="reel">
     <div class="box">
-      <img src="img/film-cover.jpg" alt="展覧会映像の一場面">
+      <img src="img/film-still.jpg" alt="展覧会映像の一場面。障子を開けた黒書院と作品">
       <video id="film" playsinline controls preload="none"></video>
       <button class="play" id="go" aria-label="展覧会映像を再生"></button>
     </div>
