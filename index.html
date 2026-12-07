@@ -7,7 +7,7 @@
 <meta name="description" content="Yusuke Gono（ごの ゆうすけ）。スマートフォンとタブレットで描くデジタルペインティング。作品、展示、お問い合わせ。">
 <link rel="canonical" href="https://yusukegono.com/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#0b0b0d">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Yusuke Gono">
 <meta property="og:title" content="Yusuke Gono">
@@ -19,120 +19,124 @@
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Yusuke Gono","alternateName":"ごの ゆうすけ","jobTitle":"Artist","url":"https://yusukegono.com/","email":"mailto:suguru.business7@gmail.com","sameAs":["https://www.instagram.com/gonoyusuke/"]}</script>
 <style>
-/* VOICE   a gallery, not a pitch: the page is the wall, the work is the only voice
-   IDEA    works first, indexed by year; the year numerals are the spine you can read without language
-   COLOUR  the site is achromatic — every colour on the page comes from a painting
-   TYPE    Hanken Grotesk + Noto Sans JP, two weights, one scale
-   LAYOUT  wide margins, works at true aspect ratio, captions hung small and grey beneath */
-:root{--paper:#fff;--ink:#141414;--mid:#6b6b6b;--faint:#a8a8a8;--rule:#e4e4e4;--max:1560px;--gut:max(4vw,22px);--nav:62px}
-*{box-sizing:border-box;min-width:0;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:var(--nav)}
-body{background:var(--paper);color:var(--ink);font:400 15px/1.75 "Hanken Grotesk","Noto Sans JP","Hiragino Sans",sans-serif;font-feature-settings:"palt";-webkit-font-smoothing:antialiased;overflow-x:clip}
-img{display:block;max-width:100%;height:auto}
+/* VOICE   a dark room you walk through; each work is lit and throws its own colour on the wall
+   IDEA    one work per screen, its sentence set large — the reason a stranger keeps scrolling
+   COLOUR  near-black throughout; every colour on the page is cast by a painting. One light chapter at the end
+   TYPE    Hanken Grotesk + Noto Sans JP, two weights
+   LAYOUT  work capped to one screen, a wall-label line beneath it */
+:root{--ink:#0b0b0d;--paper:#f6f4f0;--on:#fff;--dim:rgba(255,255,255,.62);--line:rgba(255,255,255,.16);--gut:max(4.5vw,22px);--max:1480px;--nav:60px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:var(--nav);background:var(--ink)}
+body{background:var(--ink);color:var(--on);font:400 15px/1.7 "Hanken Grotesk","Noto Sans JP","Hiragino Sans",sans-serif;font-feature-settings:"palt";-webkit-font-smoothing:antialiased;overflow-x:clip}
+img,video{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
-a:focus-visible,button:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
 ul{list-style:none}
+a:focus-visible,button:focus-visible{outline:1px solid currentColor;outline-offset:4px}
 .wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--gut)}
 body.en [lang=ja],body:not(.en) [lang=en]{display:none!important}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:.01ms!important;animation:none!important}}
 
-/* ── nav ── */
-.nav{position:fixed;inset:0 0 auto;z-index:20;height:var(--nav);display:flex;align-items:center;gap:28px;padding-inline:var(--gut);background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(12px);-webkit-backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
-.nav.ruled{border-color:var(--rule)}
-.nav .me{font-weight:500;letter-spacing:-.01em;margin-right:auto;font-size:16px}
-.nav ul{display:flex;gap:26px}
-.nav a[href^="#"]{color:var(--mid);transition:color .2s}
-.nav a[href^="#"]:hover,.nav a.on{color:var(--ink)}
-.lang{display:flex;gap:8px;color:var(--faint)}
-.lang button{all:unset;cursor:pointer;font:inherit;font-size:13px;letter-spacing:.04em}
-.lang button[aria-pressed=true]{color:var(--ink)}
-.lang i{font-style:normal}
-@media(max-width:700px){.nav ul{display:none}.nav{gap:16px}}
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:30;height:var(--nav);display:flex;align-items:center;gap:26px;padding-inline:var(--gut);color:#fff;mix-blend-mode:difference}
+.nav .me{font-weight:500;font-size:16px;letter-spacing:-.01em;margin-right:auto}
+.nav ul{display:flex;gap:24px;font-size:14px}
+.nav ul a{opacity:.6;transition:opacity .25s}
+.nav ul a:hover,.nav ul a.on{opacity:1}
+.lang{display:flex;gap:7px;font-size:13px}
+.lang button{all:unset;cursor:pointer;opacity:.45;transition:opacity .25s}
+.lang button[aria-pressed=true]{opacity:1}
+.lang i{font-style:normal;opacity:.35}
+@media(max-width:760px){.nav ul{display:none}.nav{gap:14px}}
 
-/* ── opening ── */
-.open{padding-top:calc(var(--nav) + max(9vh,56px))}
-.open h1{font-size:clamp(46px,8.4vw,128px);font-weight:400;letter-spacing:-.035em;line-height:.92}
-.open .role{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;margin-top:22px;padding-bottom:26px;color:var(--mid)}
-.open .role span{font-size:14px}
-.lede{margin-top:clamp(40px,6vw,88px)}
+/* the light a work throws on the wall behind it */
+.lit{position:relative;isolation:isolate}
+.lit::before{content:"";position:absolute;left:50%;top:44%;translate:-50% -50%;width:min(160%,2000px);aspect-ratio:1.45;z-index:-1;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(var(--c),.30),rgba(var(--c),.10) 45%,transparent 72%)}
 
-/* ── works ── */
-.sec{padding-top:clamp(84px,11vw,168px)}
-.hd{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding-bottom:28px;border-bottom:1px solid var(--ink)}
-.hd h2{font-size:22px;font-weight:500;letter-spacing:-.01em}
-.hd .meta{font-size:13px;color:var(--mid);text-align:right}
-.yr{display:grid;grid-template-columns:132px minmax(0,1fr);gap:0 40px;padding-top:clamp(44px,5vw,76px)}
-.yr>.tag{position:sticky;top:calc(var(--nav) + 30px);align-self:start;font-size:14px;color:var(--mid);font-variant-numeric:tabular-nums;letter-spacing:.02em}
-.set{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(34px,4vw,68px) clamp(22px,2.4vw,40px)}
-.set figure{margin:0}
-.set figure.w{grid-column:1/-1}
-.set button{all:unset;cursor:zoom-in;display:block;width:100%}
-.set img{width:100%;background:#f3f3f3;transition:opacity .25s}
-.set button:hover img{opacity:.88}
-figcaption{padding-top:14px;font-size:13.5px;line-height:1.65}
-figcaption .t{display:block}
-figcaption .s,figcaption .d{display:block;color:var(--mid);font-size:13px}
-figcaption .d{font-variant-numeric:tabular-nums}
-@media(max-width:860px){.yr{grid-template-columns:1fr;gap:0}.yr>.tag{position:static;padding-bottom:18px}.set{grid-template-columns:1fr;gap:38px}}
+/* opening */
+.open{min-height:78svh;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--nav) + 5vh) 0 4vh}
+.open h1{font-size:clamp(54px,11.5vw,186px);font-weight:400;letter-spacing:-.04em;line-height:.9}
+.cue{margin-top:auto;padding-top:5vh;font-size:12px;letter-spacing:.22em;color:var(--dim);display:flex;align-items:center;gap:13px}
+.cue::after{content:"";width:46px;height:1px;background:currentColor;animation:slide 2.6s ease-in-out infinite}
+@keyframes slide{0%{transform:scaleX(0);transform-origin:left}45%{transform:scaleX(1);transform-origin:left}55%{transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
 
-/* ── exhibitions ── */
-.ex{padding-top:clamp(44px,5vw,76px);display:grid;grid-template-columns:132px minmax(0,1fr);gap:0 40px}
-.ex .tag{font-size:14px;color:var(--mid);font-variant-numeric:tabular-nums}
-.ex h3{font-size:clamp(21px,2.1vw,27px);font-weight:400;letter-spacing:-.01em}
-.ex .sub{color:var(--mid);font-size:14px;margin-top:2px}
-.ex dl{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:7px 20px;margin-top:22px;font-size:14px;max-width:660px}
-.ex dt{color:var(--mid)}
-.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,22px);margin-top:clamp(30px,3.4vw,50px)}
-.shots img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#f3f3f3;cursor:zoom-in}
-.shots figcaption{font-size:12.5px;color:var(--mid);padding-top:10px}
-@media(max-width:860px){.ex{grid-template-columns:1fr}.ex .tag{padding-bottom:12px}}
-@media(max-width:640px){.ex dl{grid-template-columns:1fr;gap:2px}.ex dt{margin-top:11px}.shots{grid-template-columns:1fr;gap:26px}.shots img{aspect-ratio:3/2}}
+/* a work */
+.w{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--nav) + 5vh) 0 6vh}
+.w .in{width:fit-content;max-width:100%;margin-inline:auto}
+.w img{max-height:71svh;width:auto;max-width:100%;object-fit:contain;box-shadow:0 44px 96px -34px rgba(0,0,0,.9)}
+.w button{all:unset;cursor:zoom-in;display:block;max-width:100%}
+.w .label{display:flex;align-items:flex-end;justify-content:space-between;gap:20px 40px;margin-top:clamp(18px,2.4vh,30px);padding-top:15px;border-top:1px solid var(--line)}
+.w h2{font-size:clamp(18px,2.05vw,31px);font-weight:400;line-height:1.38;letter-spacing:-.01em;max-width:24em}
+.w .alt{display:block;font-size:clamp(12.5px,1.05vw,15px);color:var(--dim);line-height:1.5;margin-top:7px;letter-spacing:0}
+.w .yr{font-size:clamp(13px,1.1vw,15px);font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--dim)}
+@media(max-width:760px){.w{min-height:auto;padding:13vh 0 11vh}.w img{max-height:58svh}.w .label{flex-direction:column;align-items:flex-start;gap:7px}}
+html.js .w .in{opacity:0;transform:translateY(26px);transition:opacity 1s cubic-bezier(.2,.7,.25,1),transform 1s cubic-bezier(.2,.7,.25,1)}
+html.js .w.seen .in,html.js body.nomo .w .in{opacity:1;transform:none}
 
-/* ── film ── */
-.film{margin-top:clamp(34px,4vw,60px)}
-.player{position:relative;aspect-ratio:16/9;background:#111;overflow:hidden}
-.player video,.player .cover{position:absolute;inset:0;width:100%;height:100%}
-.player .cover{object-fit:cover}
-.play{position:absolute;inset:0;margin:auto;width:clamp(68px,6.4vw,96px);height:clamp(68px,6.4vw,96px);border-radius:50%;border:1px solid rgba(255,255,255,.85);background:rgba(0,0,0,.18);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);cursor:pointer;display:grid;place-items:center;transition:background .25s,border-color .25s;z-index:2}
-.play::before{content:"";border-left:clamp(17px,1.6vw,23px) solid #fff;border-top:clamp(10px,.95vw,14px) solid transparent;border-bottom:clamp(10px,.95vw,14px) solid transparent;margin-left:9%}
-.play:hover{background:rgba(0,0,0,.45);border-color:#fff}
-.player.on .play,.player.on .cover{opacity:0;pointer-events:none}
-.film figcaption{font-size:13px;color:var(--mid);padding-top:12px}
+/* chapter rule */
+.era{display:flex;align-items:center;gap:20px;padding:clamp(36px,7vh,84px) 0 0;font-size:13px;letter-spacing:.18em;color:var(--dim);font-variant-numeric:tabular-nums}
+.era::after{content:"";flex:1;height:1px;background:var(--line)}
 
-/* ── about ── */
-.about{padding-top:clamp(44px,5vw,76px);display:grid;grid-template-columns:132px minmax(0,1fr);gap:0 40px}
-.about .in{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(36px,5vw,80px);align-items:start}
-.about p{font-size:15.5px;line-height:1.95;max-width:40em}
-.about p+p{margin-top:1.1em}
-.about img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 35%;background:#f3f3f3}
-.about dl{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:9px 20px;margin-top:34px;padding-top:26px;border-top:1px solid var(--rule);font-size:14px}
-.about dt{color:var(--mid)}
-@media(max-width:980px){.about .in{grid-template-columns:1fr}.about img{max-width:420px;aspect-ratio:4/5}}
-@media(max-width:860px){.about{grid-template-columns:1fr}.about>.tag{padding-bottom:12px}}
-.tag{font-size:14px;color:var(--mid)}
+/* exhibition — the chapter that carries the achievement */
+.exh{position:relative}
+.exh-open{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:#000}
+.bed,.bed video,.bed img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bed::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0,rgba(0,0,0,.08) 26%,rgba(0,0,0,.25) 52%,rgba(0,0,0,.92) 100%)}
+.exh-open .in{position:relative;z-index:2;width:100%;padding-bottom:clamp(46px,8vh,96px);padding-top:calc(var(--nav) + 22vh)}
+.kick{font-size:13px;letter-spacing:.2em;color:var(--dim);margin-bottom:clamp(14px,2vh,22px);font-variant-numeric:tabular-nums}
+.exh h2{font-size:clamp(36px,6.4vw,94px);font-weight:400;letter-spacing:-.032em;line-height:1}
+.exh .alt{color:var(--dim);font-size:clamp(13px,1.2vw,16px);margin-top:12px}
+.exh .foot{display:flex;flex-wrap:wrap;gap:10px 44px;margin-top:clamp(26px,4vh,48px);padding-top:20px;border-top:1px solid var(--line);font-size:14.5px;color:var(--dim)}
+.bleed{position:relative;height:100svh;overflow:hidden;background:#000}
+.bleed img{width:100%;height:100%;object-fit:cover}
+.trip{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;height:100svh;background:#000}
+.trip img{width:100%;height:100%;object-fit:cover}
+@media(max-width:760px){.trip{grid-template-columns:1fr;height:auto;gap:4px}.trip img{height:70svh}.bleed{height:70svh}
+.reel{min-height:auto;padding:15vh var(--gut) 13vh}}
+.reel{position:relative;min-height:100svh;display:grid;place-items:center;padding:calc(var(--nav) + 8vh) var(--gut) 10vh;background:#000}
+.reel .box{position:relative;width:min(1480px,100%);aspect-ratio:16/9;overflow:hidden;background:#000}
+.reel .box img,.reel .box video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reel .box video{object-fit:contain;z-index:2;display:none}
+.reel.on .box video{display:block}
+.play{position:absolute;inset:0;margin:auto;width:clamp(76px,7.5vw,112px);height:clamp(76px,7.5vw,112px);border-radius:50%;border:1px solid rgba(255,255,255,.8);background:rgba(0,0,0,.2);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);cursor:pointer;display:grid;place-items:center;z-index:3;transition:background .25s,border-color .25s,transform .25s}
+.play::before{content:"";border-left:clamp(20px,2vw,28px) solid #fff;border-top:clamp(12px,1.2vw,17px) solid transparent;border-bottom:clamp(12px,1.2vw,17px) solid transparent;margin-left:9%}
+.play:hover{background:#fff;border-color:#fff;transform:scale(1.05)}
+.play:hover::before{border-left-color:#000}
+.reel.on .play,.reel.on .box img{opacity:0;pointer-events:none}
+.reel .cap{position:absolute;left:var(--gut);right:var(--gut);bottom:clamp(30px,5vh,56px);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 30px;font-size:13.5px;color:var(--dim)}
+.reel.on .cap{opacity:0}
 
-/* ── contact ── */
-.ct{padding-top:clamp(44px,5vw,76px);display:grid;grid-template-columns:132px minmax(0,1fr);gap:0 40px}
-.ct dl{display:grid;grid-template-columns:9em minmax(0,1fr);gap:11px 20px;font-size:15px;max-width:620px}
-.ct dt{color:var(--mid)}
-.ct a{border-bottom:1px solid var(--rule);transition:border-color .2s}
-.ct a:hover{border-color:var(--ink)}
-@media(max-width:860px){.ct{grid-template-columns:1fr}.ct>.tag{padding-bottom:12px}.ct dl{grid-template-columns:1fr;gap:3px}.ct dt{margin-top:12px}}
-footer{margin-top:clamp(84px,10vw,150px);padding:26px 0 max(34px,env(safe-area-inset-bottom));border-top:1px solid var(--rule)}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--faint)}
+/* light chapter */
+.light{background:var(--paper);color:#161616}
+.light .sec{padding:clamp(80px,12vh,150px) 0}
+.light h2{font-size:clamp(26px,3vw,40px);font-weight:400;letter-spacing:-.02em;margin-bottom:clamp(30px,4vh,52px)}
+.bio{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:clamp(34px,5vw,78px);align-items:start}
+.bio p{font-size:16px;line-height:1.95;max-width:38em}
+.bio p+p{margin-top:1.15em}
+.bio img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 35%}
+.bio dl{display:grid;grid-template-columns:7em minmax(0,1fr);gap:9px 22px;margin-top:34px;padding-top:24px;border-top:1px solid #ddd8d0;font-size:14.5px}
+.bio dt{color:#6d675f}
+@media(max-width:920px){.bio{grid-template-columns:1fr}.bio img{max-width:380px;aspect-ratio:4/5}}
+.ct{border-top:1px solid #ddd8d0;padding-top:clamp(40px,6vh,72px)}
+.ct dl{display:grid;grid-template-columns:9em minmax(0,1fr);gap:12px 22px;font-size:16px;max-width:620px}
+.ct dt{color:#6d675f}
+.ct a{border-bottom:1px solid #cfc9c0}
+.ct a:hover{border-color:#161616}
+@media(max-width:620px){.ct dl{grid-template-columns:1fr;gap:3px}.ct dt{margin-top:14px}}
+.light footer{border-top:1px solid #ddd8d0;margin-top:clamp(60px,9vh,110px);padding:24px 0 max(32px,env(safe-area-inset-bottom));font-size:12.5px;color:#8a847b;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 
-/* ── lightbox ── */
-.lb{position:fixed;inset:0;z-index:60;background:rgba(255,255,255,.985);display:none;padding:clamp(56px,7vh,84px) clamp(22px,5vw,80px) clamp(64px,9vh,96px)}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:60;background:rgba(6,6,8,.97);display:none;padding:clamp(54px,7vh,80px) clamp(20px,5vw,80px) clamp(62px,9vh,92px)}
 .lb.on{display:grid;place-items:center}
 .lb figure{display:grid;gap:16px;justify-items:center;max-height:100%}
-.lb img{max-width:100%;max-height:calc(100vh - 210px);width:auto;object-fit:contain}
-.lb figcaption{text-align:center;font-size:13px;color:var(--mid);padding:0}
-.lb .x{position:absolute;top:18px;right:clamp(22px,5vw,80px);all:unset;cursor:pointer;font-size:13px;color:var(--mid)}
-.lb .x:hover{color:var(--ink)}
-.lb .ar{all:unset;cursor:pointer;position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;display:grid;place-items:center;color:var(--mid);font-size:19px}
-.lb .ar:hover{color:var(--ink)}
+.lb img{max-width:100%;max-height:calc(100svh - 200px);width:auto;object-fit:contain}
+.lb figcaption{text-align:center;font-size:13.5px;color:var(--dim)}
+.lb .x{position:absolute;top:16px;right:clamp(20px,5vw,80px);all:unset;cursor:pointer;font-size:13px;color:var(--dim)}
+.lb .x:hover{color:#fff}
+.lb .ar{all:unset;cursor:pointer;position:absolute;top:50%;translate:0 -50%;width:46px;height:46px;display:grid;place-items:center;color:var(--dim);font-size:19px}
+.lb .ar:hover{color:#fff}
 .lb .p{left:max(8px,2vw)}.lb .n{right:max(8px,2vw)}
-@media(max-width:640px){.lb .ar{top:auto;bottom:14px;transform:none}.lb .p{left:28%}.lb .n{right:28%}}
+@media(max-width:640px){.lb .ar{top:auto;bottom:12px;translate:0}.lb .p{left:28%}.lb .n{right:28%}}
 </style>
 </head>
 <body>
@@ -141,90 +145,67 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
   <a class="me" href="#top">Yusuke Gono</a>
   <ul>
     <li><a href="#works"><span lang="ja">作品</span><span lang="en">Works</span></a></li>
-    <li><a href="#exhibitions"><span lang="ja">展示</span><span lang="en">Exhibitions</span></a></li>
+    <li><a href="#exhibition"><span lang="ja">展示</span><span lang="en">Exhibition</span></a></li>
     <li><a href="#about"><span lang="ja">作家</span><span lang="en">About</span></a></li>
     <li><a href="#contact"><span lang="ja">連絡先</span><span lang="en">Contact</span></a></li>
   </ul>
-  <div class="lang" role="group" aria-label="Language">
-    <button id="bJa" aria-pressed="true">JA</button><i>/</i><button id="bEn" aria-pressed="false">EN</button>
-  </div>
+  <div class="lang" role="group" aria-label="Language"><button id="bJa" aria-pressed="true">JA</button><i>/</i><button id="bEn" aria-pressed="false">EN</button></div>
 </nav>
 
 <header class="open wrap" id="top">
   <h1>Yusuke&nbsp;Gono</h1>
-  <div class="role">
-    <span lang="ja">ごの ゆうすけ　デジタルペインティング</span>
-    <span lang="en">Digital painting</span>
-    <span lang="ja">2018 — 2026　作品11点</span>
-    <span lang="en">11 works, 2018 — 2026</span>
-  </div>
-  <figure class="lede">
-    <button data-w="0" aria-label="拡大して見る"><img src="img/art/meeting-2400.jpg?v=2" srcset="img/art/meeting-1200.jpg?v=2 1200w, img/art/meeting-2400.jpg?v=2 2400w" sizes="(max-width:1600px) 92vw, 1560px" alt="作品「向こう側の世界と、ここで待ち合わせる」2026" width="2400" height="1697" fetchpriority="high"></button>
-    <figcaption>
-      <span class="t" lang="ja">向こう側の世界と、ここで待ち合わせる</span>
-      <span class="s" lang="ja">Meeting the World Beyond, Right Here</span>
-      <span class="t" lang="en">Meeting the World Beyond, Right Here</span>
-      <span class="d" lang="ja">2026　デジタルペインティング</span>
-      <span class="d" lang="en">2026 · Digital painting</span>
-    </figcaption>
-  </figure>
+  <p class="cue">SCROLL</p>
 </header>
 
 <main>
-<section class="sec wrap" id="works" aria-labelledby="h-w">
-  <div class="hd">
-    <h2 id="h-w"><span lang="ja">作品</span><span lang="en">Works</span></h2>
-    <p class="meta"><span lang="ja">画像を押すと拡大します</span><span lang="en">Tap an image to enlarge</span></p>
-  </div>
-  <div id="idx"></div>
-</section>
+<div id="works"></div>
 
-<section class="sec wrap" id="exhibitions" aria-labelledby="h-e">
-  <div class="hd">
-    <h2 id="h-e"><span lang="ja">展示</span><span lang="en">Exhibitions</span></h2>
-  </div>
-  <div class="ex">
-    <p class="tag">2026</p>
-    <div>
-      <h3><span lang="ja">世界は繋がってゆく</span><span lang="en">The World Keeps Coming Together</span></h3>
-      <p class="sub" lang="ja">The World Keeps Coming Together</p>
-      <dl>
-        <dt lang="ja">会場</dt><dt lang="en">Venue</dt>
-        <dd><span lang="ja">世界遺産 仁和寺 御殿「黒書院」　京都市右京区御室大内33</span><span lang="en">Kuroshoin, Goten, Ninnaji Temple, Kyoto</span></dd>
-        <dt lang="ja">会期</dt><dt lang="en">Dates</dt>
-        <dd>2026.11.21 — 12.06</dd>
-        <dt lang="ja">形式</dt><dt lang="en">Format</dt>
-        <dd><span lang="ja">個展。額装作品を卓上・イーゼル・畳に展示</span><span lang="en">Solo exhibition; framed works on tables, easels and tatami</span></dd>
-      </dl>
-
-      <div class="shots">
-        <figure><img src="img/table-works-1600.jpg" srcset="img/table-works-800.jpg 800w, img/table-works-1600.jpg 1600w" sizes="(max-width:860px) 31vw, 440px" alt="襖絵の前の卓上に並ぶ作品" loading="lazy" data-zoom="img/table-works-1600.jpg"><figcaption><span lang="ja">卓上の展示</span><span lang="en">Works on the table</span></figcaption></figure>
-        <figure><img src="img/table-light-1600.jpg" srcset="img/table-light-800.jpg 800w, img/table-light-1600.jpg 1600w" sizes="(max-width:860px) 31vw, 440px" alt="障子越しの日差しを受ける作品" loading="lazy" data-zoom="img/table-light-1600.jpg"><figcaption><span lang="ja">昼、障子越しの光</span><span lang="en">Daylight through shoji</span></figcaption></figure>
-        <figure><img src="img/night-ikebana-1600.jpg" srcset="img/night-ikebana-800.jpg 800w, img/night-ikebana-1600.jpg 1600w" sizes="(max-width:860px) 31vw, 440px" alt="夜の黒書院、御室流の生け花と作品" loading="lazy" data-zoom="img/night-ikebana-1600.jpg"><figcaption><span lang="ja">夜、御室流の生け花とともに</span><span lang="en">At night, with Omuro-school ikebana</span></figcaption></figure>
+<section class="exh" id="exhibition" aria-labelledby="h-ex">
+  <div class="exh-open">
+    <div class="bed" id="bed"><img src="img/film-cover.jpg" alt=""></div>
+    <div class="in wrap">
+      <p class="kick"><span lang="ja">個展　2026</span><span lang="en">Solo exhibition · 2026</span></p>
+      <h2 id="h-ex"><span lang="ja">世界は繋がってゆく</span><span lang="en">The World Keeps Coming Together</span></h2>
+      <p class="alt" lang="ja">The World Keeps Coming Together</p>
+      <div class="foot">
+        <span lang="ja">世界遺産 仁和寺　御殿「黒書院」　京都</span><span lang="en">Kuroshoin, Goten, Ninnaji Temple, Kyoto</span>
+        <span lang="ja">2026.11.21 — 12.06　16日間</span><span lang="en">21 Nov – 6 Dec 2026 · 16 days</span>
       </div>
+    </div>
+  </div>
 
-      <figure class="film">
-        <div class="player" id="player">
-          <img class="cover" src="img/film-cover.jpg" alt="展覧会映像の一場面" loading="lazy">
-          <video id="fv" playsinline preload="none"></video>
-          <button class="play" id="go" aria-label="展覧会映像を再生"></button>
-        </div>
-        <figcaption>
-          <span lang="ja">展覧会映像　1分45秒　撮影・編集 野口 俊</span>
-          <span lang="en">Exhibition film, 1:45. Filmed and edited by Suguru Noguchi</span>
-        </figcaption>
-      </figure>
+  <figure class="bleed"><img src="img/ex-room-2400.jpg" srcset="img/ex-room-1200.jpg 1200w, img/ex-room-2400.jpg 2400w" sizes="100vw" alt="障子を開けた黒書院。畳に日が差し、卓上に作品が並ぶ" loading="lazy"></figure>
+
+  <div class="trip">
+    <img src="img/ex-easels-1200.jpg" srcset="img/ex-easels-1200.jpg 1200w, img/ex-easels-2400.jpg 2400w" sizes="(max-width:760px) 100vw, 34vw" alt="イーゼルに掛けた2点の作品の間に立つYusuke Gono" loading="lazy">
+    <img src="img/ex-pillar-1200.jpg" srcset="img/ex-pillar-1200.jpg 1200w, img/ex-pillar-2400.jpg 2400w" sizes="(max-width:760px) 100vw, 34vw" alt="柱越しに見る展示室と、作品を見る来場者" loading="lazy">
+    <img src="img/ex-artist-1200.jpg" srcset="img/ex-artist-1200.jpg 1200w, img/ex-artist-2400.jpg 2400w" sizes="(max-width:760px) 100vw, 34vw" alt="卓上に並べた作品を前に話すYusuke Gono" loading="lazy">
+  </div>
+
+  <figure class="bleed"><img src="img/ex-table-2400.jpg" srcset="img/ex-table-1200.jpg 1200w, img/ex-table-2400.jpg 2400w" sizes="100vw" alt="長机に並ぶ額装作品" loading="lazy"></figure>
+
+  <figure class="bleed"><img src="img/ex-engawa-2400.jpg" srcset="img/ex-engawa-1200.jpg 1200w, img/ex-engawa-2400.jpg 2400w" sizes="100vw" alt="縁側に置かれた額装作品と、苔むした庭" loading="lazy"></figure>
+
+  <div class="reel" id="reel">
+    <div class="box">
+      <img src="img/film-cover.jpg" alt="展覧会映像の一場面">
+      <video id="film" playsinline controls preload="none"></video>
+      <button class="play" id="go" aria-label="展覧会映像を再生"></button>
+    </div>
+    <div class="cap">
+      <span lang="ja">展覧会映像　1分45秒</span><span lang="en">Exhibition film · 1:45</span>
+      <span lang="ja">撮影・編集　野口 俊</span><span lang="en">Filmed and edited by Suguru Noguchi</span>
     </div>
   </div>
 </section>
 
-<section class="sec wrap" id="about" aria-labelledby="h-a">
-  <div class="hd">
-    <h2 id="h-a"><span lang="ja">作家</span><span lang="en">About</span></h2>
-  </div>
-  <div class="about">
-    <p class="tag">Yusuke Gono</p>
-    <div class="in">
+<div id="works2"></div>
+</main>
+
+<div class="light">
+  <section class="sec wrap" id="about" aria-labelledby="h-ab">
+    <h2 id="h-ab"><span lang="ja">作家</span><span lang="en">About</span></h2>
+    <div class="bio">
       <div>
         <div lang="ja">
           <p>幼少期を海外で過ごし、大学で哲学を学ぶ。20歳の頃、手の中のスマートフォンで絵を描き始めた。のちにタブレットへ移り、美術教育を受けないまま、独自の色とかたちを育ててきた。</p>
@@ -243,33 +224,28 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
           <dd><span lang="ja">2026　世界は繋がってゆく　世界遺産 仁和寺 黒書院、京都</span><span lang="en">2026 The World Keeps Coming Together, Ninnaji Temple, Kyoto</span></dd>
         </dl>
       </div>
-      <img src="img/yusuke-engawa-1600.jpg" srcset="img/yusuke-engawa-800.jpg 800w, img/yusuke-engawa-1600.jpg 1600w" sizes="(max-width:980px) 90vw, 340px" alt="仁和寺の回廊に腰かけ、作品を手にするYusuke Gono" loading="lazy">
+      <img src="img/yusuke-engawa-1600.jpg" srcset="img/yusuke-engawa-800.jpg 800w, img/yusuke-engawa-1600.jpg 1600w" sizes="(max-width:920px) 88vw, 330px" alt="仁和寺の回廊に腰かけ、作品を手にするYusuke Gono" loading="lazy">
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="sec wrap" id="contact" aria-labelledby="h-c">
-  <div class="hd">
-    <h2 id="h-c"><span lang="ja">連絡先</span><span lang="en">Contact</span></h2>
-  </div>
-  <div class="ct">
-    <p class="tag"><span lang="ja">作品・展示・協業</span><span lang="en">Works, exhibitions, collaborations</span></p>
-    <dl>
-      <dt lang="ja">お問い合わせ</dt><dt lang="en">Enquiries</dt>
-      <dd><a href="mailto:suguru.business7@gmail.com">suguru.business7@gmail.com</a></dd>
-      <dt lang="ja">マネジメント</dt><dt lang="en">Management</dt>
-      <dd><span lang="ja">野口 俊</span><span lang="en">Suguru Noguchi</span></dd>
-      <dt>Instagram</dt>
-      <dd><a href="https://www.instagram.com/gonoyusuke/" target="_blank" rel="noopener">@gonoyusuke</a></dd>
-    </dl>
-  </div>
-</section>
-</main>
-
-<footer><div class="wrap">
-  <span>© 2026 Yusuke Gono</span>
-  <span lang="ja">写真・映像　野口 俊</span><span lang="en">Photography and film: Suguru Noguchi</span>
-</div></footer>
+  <section class="wrap" id="contact" aria-labelledby="h-ct">
+    <div class="ct">
+      <h2 id="h-ct"><span lang="ja">連絡先</span><span lang="en">Contact</span></h2>
+      <dl>
+        <dt lang="ja">お問い合わせ</dt><dt lang="en">Enquiries</dt>
+        <dd><a href="mailto:suguru.business7@gmail.com">suguru.business7@gmail.com</a></dd>
+        <dt lang="ja">マネジメント</dt><dt lang="en">Management</dt>
+        <dd><span lang="ja">野口 俊</span><span lang="en">Suguru Noguchi</span></dd>
+        <dt>Instagram</dt>
+        <dd><a href="https://www.instagram.com/gonoyusuke/" target="_blank" rel="noopener">@gonoyusuke</a></dd>
+      </dl>
+    </div>
+    <footer>
+      <span>© 2026 Yusuke Gono</span>
+      <span lang="ja">写真・映像　野口 俊</span><span lang="en">Photography and film: Suguru Noguchi</span>
+    </footer>
+  </section>
+</div>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="拡大表示">
   <button class="x" id="lbx"><span lang="ja">閉じる</span><span lang="en">Close</span></button>
@@ -280,58 +256,80 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
 
 <script>
 {
+document.documentElement.classList.add('js');
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-/* works, newest first. w:true = full width */
+/* each work carries the colour its own paint throws on the wall */
 const W=[
- {s:'meeting',    ja:'向こう側の世界と、ここで待ち合わせる',       en:'Meeting the World Beyond, Right Here', y:2026, lede:true},
- {s:'nature',     ja:'はじまりには自然があり、今も私たちはともに芽吹いている', en:'In the Beginning Was Nature, and Together We Still Bloom', y:2026, w:true},
- {s:'yet-to-meet',ja:'まだ出会っていない誰かとも、同じ未来をつくっている', en:'We Are Creating the Same Future with Those We Have Yet to Meet', y:2026},
- {s:'love-shape', ja:'愛は形を変えながら、世界じゅうに広がってゆく', en:'Love Changes Shape as It Spreads Across the World', y:2026},
- {s:'akhenaten',  ja:'アクエンアテンのまなざし、時を越えて',       en:'Akhenaten’s Gaze Across Time', y:2026},
- {s:'ars-longa',  ja:'芸術は長く、人生は短し',                     en:'Ars Longa, Vita Brevis', y:2026},
- {s:'ninna-love', ja:'仁和寺から、愛を携えて未来へ歩いてゆく',     en:'Walking Toward the Future from Ninna-ji, Carrying Love', y:2026, w:true},
- {s:'moon',       ja:'私たちが見ている世界は、ほんの一部なのかもしれない', en:'Perhaps What We See Is Only a Small Part of the World', y:2019, w:true},
- {s:'blue-planet',ja:'青い惑星は、見えない文明の記憶を抱きながら世界へひらいてゆく', en:'The Blue Planet Opens to the World While Carrying the Memory of an Unseen Civilization', y:2019},
- {s:'fuji',       ja:'それぞれの道を歩いてきたものたちが、ひとつの景色をつくっている', en:'A World Appears When Countless Paths Begin to Cross', y:2019},
- {s:'small-lives',ja:'小さな生命たちは、集まりながらひとつの景色をつくってゆく', en:'Small Lives Gather and Begin to Form a Single Landscape', y:2018, w:true}
+ {s:'meeting',    c:'247,139,30',  y:2026, ja:'向こう側の世界と、ここで待ち合わせる', en:'Meeting the World Beyond, Right Here'},
+ {s:'nature',     c:'30,247,228',  y:2026, ja:'はじまりには自然があり、今も私たちはともに芽吹いている', en:'In the Beginning Was Nature, and Together We Still Bloom'},
+ {s:'yet-to-meet',c:'247,157,30',  y:2026, ja:'まだ出会っていない誰かとも、同じ未来をつくっている', en:'We Are Creating the Same Future with Those We Have Yet to Meet'},
+ {s:'love-shape', c:'247,169,43',  y:2026, ja:'愛は形を変えながら、世界じゅうに広がってゆく', en:'Love Changes Shape as It Spreads Across the World'},
+ {s:'akhenaten',  c:'247,228,30',  y:2026, ja:'アクエンアテンのまなざし、時を越えて', en:'Akhenaten’s Gaze Across Time'},
+ {s:'ars-longa',  c:'247,127,30',  y:2026, ja:'芸術は長く、人生は短し', en:'Ars Longa, Vita Brevis'},
+ {s:'ninna-love', c:'247,219,30',  y:2026, ja:'仁和寺から、愛を携えて未来へ歩いてゆく', en:'Walking Toward the Future from Ninna-ji, Carrying Love'},
+ {s:'moon',       c:'126,133,145', y:2019, ja:'私たちが見ている世界は、ほんの一部なのかもしれない', en:'Perhaps What We See Is Only a Small Part of the World'},
+ {s:'blue-planet',c:'40,60,247',   y:2019, ja:'青い惑星は、見えない文明の記憶を抱きながら世界へひらいてゆく', en:'The Blue Planet Opens to the World While Carrying the Memory of an Unseen Civilization'},
+ {s:'fuji',       c:'247,99,106',  y:2019, ja:'それぞれの道を歩いてきたものたちが、ひとつの景色をつくっている', en:'A World Appears When Countless Paths Begin to Cross'},
+ {s:'small-lives',c:'176,247,47',  y:2018, ja:'小さな生命たちは、集まりながらひとつの景色をつくってゆく', en:'Small Lives Gather and Begin to Form a Single Landscape'}
 ];
-const cap=(w,i)=>`<figcaption><span class="t" lang="ja">${esc(w.ja)}</span><span class="s" lang="ja">${esc(w.en)}</span><span class="t" lang="en">${esc(w.en)}</span><span class="d" lang="ja">${w.y}　デジタルペインティング</span><span class="d" lang="en">${w.y} · Digital painting</span></figcaption>`;
-const fig=(w,i)=>`<figure${w.w?' class="w"':''}><button data-w="${i}" aria-label="${esc(w.ja)}"><img src="img/art/${w.s}-1200.jpg?v=2" srcset="img/art/${w.s}-1200.jpg?v=2 1200w, img/art/${w.s}-2400.jpg?v=2 2400w" sizes="${w.w?'(max-width:1600px) 92vw, 1560px':'(max-width:860px) 92vw, 46vw'}" alt="${esc(w.ja)}" loading="lazy"></button>${cap(w,i)}</figure>`;
 
-const years=[...new Set(W.filter(w=>!w.lede).map(w=>w.y))];
-$('#idx').innerHTML=years.map(y=>`<div class="yr"><p class="tag">${y}</p><div class="set">${W.map((w,i)=>w.y===y&&!w.lede?fig(w,i):'').join('')}</div></div>`).join('');
+const card=(w,i)=>{
+  let h='';
+  if(w.y!==era){era=w.y;h+='<p class="era wrap">'+w.y+'</p>'}
+  return h+'<section class="w lit wrap" style="--c:'+w.c+'">'
+    +'<div class="in"><button data-w="'+i+'" aria-label="'+esc(w.ja)+'">'
+    +'<img src="img/art/'+w.s+'-1200.jpg?v=2" srcset="img/art/'+w.s+'-1200.jpg?v=2 1200w, img/art/'+w.s+'-2400.jpg?v=2 2400w" '
+    +'sizes="(max-width:900px) 92vw, 1200px" alt="'+esc(w.ja)+'" '+(i?'loading="lazy"':'fetchpriority="high"')+'></button>'
+    +'<div class="label"><h2><span lang="ja">'+esc(w.ja)+'</span><span lang="en">'+esc(w.en)+'</span>'
+    +'<span class="alt" lang="ja">'+esc(w.en)+'</span></h2><p class="yr">'+w.y+'</p></div></div></section>';
+};
+let era=null;
+$('#works').innerHTML=W.map((w,i)=>w.y===2026?card(w,i):'').join('');
+$('#works2').innerHTML=W.map((w,i)=>w.y!==2026?card(w,i):'').join('');
 
-/* lightbox over the works, plus the exhibition shots */
-const shots=$$('img[data-zoom]');
-const list=[...W.map(w=>({src:`img/art/${w.s}-2400.jpg?v=2`,ja:`${w.ja}　${w.y}`,en:`${w.en}, ${w.y}`})),
-            ...shots.map(i=>({src:i.dataset.zoom,ja:i.alt,en:i.alt}))];
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.body.classList.add('nomo');
+else{const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
+  $$('.w').forEach(el=>io.observe(el));}
+
+/* lightbox */
 const lb=$('#lb'),lbi=$('#lbi'),lbc=$('#lbc');let at=0,back=null;
-const show=i=>{at=(i+list.length)%list.length;const z=list[at];lbi.src=z.src;lbi.alt=z.ja;lbc.textContent=document.body.classList.contains('en')?z.en:z.ja};
+const show=i=>{at=(i+W.length)%W.length;const w=W[at];lbi.src='img/art/'+w.s+'-2400.jpg?v=2';lbi.alt=w.ja;
+  lbc.textContent=document.body.classList.contains('en')?w.en+', '+w.y:w.ja+'　'+w.y};
 const open=i=>{back=document.activeElement;show(i);lb.classList.add('on');document.body.style.overflow='hidden';$('#lbx').focus()};
 const shut=()=>{lb.classList.remove('on');document.body.style.overflow='';back&&back.focus&&back.focus()};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(b)open(+b.dataset.w)});
-shots.forEach((im,k)=>{im.tabIndex=0;const go=()=>open(W.length+k);im.addEventListener('click',go);im.addEventListener('keydown',e=>{if(e.key==='Enter')go()})});
 $('#lbx').onclick=shut;$('#lbp').onclick=()=>show(at-1);$('#lbn').onclick=()=>show(at+1);
 lb.addEventListener('click',e=>{if(e.target===lb)shut()});
-addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')shut();if(e.key==='ArrowRight')show(at+1);if(e.key==='ArrowLeft')show(at-1)});
+addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;
+  if(e.key==='Escape')shut();if(e.key==='ArrowRight')show(at+1);if(e.key==='ArrowLeft')show(at-1)});
 
-/* film */
-const pl=$('#player'),fv=$('#fv');
-$('#go').onclick=()=>{if(!fv.src)fv.src=(innerWidth>=900&&!(navigator.connection&&navigator.connection.saveData))?'media/film-1080.mp4':'media/film-720.mp4';fv.controls=true;pl.classList.add('on');fv.play().catch(()=>{})};
-fv.addEventListener('ended',()=>{pl.classList.remove('on');fv.controls=false});
+/* the room: a silent loop of the temple, fetched only when you reach it */
+const ex=$('#exhibition'),bed=$('#bed'),film=$('#film'),reel=$('#reel');
+new IntersectionObserver((es,o)=>{es.forEach(e=>{if(!e.isIntersecting)return;o.disconnect();
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const v=document.createElement('video');
+  v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.preload='auto';
+  v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');
+  v.src=(innerWidth>=900&&!(navigator.connection&&navigator.connection.saveData))?'media/hero-1920.mp4':'media/hero-960.mp4';
+  bed.appendChild(v);v.play().catch(()=>{})})},{rootMargin:'400px'}).observe(ex);
 
-/* nav state */
-const nav=$('#nav'),links=$$('.nav a[href^="#"]'),secs=links.map(a=>document.querySelector(a.getAttribute('href')));
-const tick=()=>{nav.classList.toggle('ruled',scrollY>12);
-  let cur=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<innerHeight*.35)cur=i});
+$('#go').onclick=()=>{if(!film.src)film.src=innerWidth>=900?'media/film-1080.mp4':'media/film-720.mp4';
+  reel.classList.add('on');film.play().catch(()=>{})};
+film.addEventListener('ended',()=>reel.classList.remove('on'));
+
+/* nav */
+const links=$$('.nav ul a'),secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const tick=()=>{let cur=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<innerHeight*.4)cur=i});
   links.forEach((a,i)=>a.classList.toggle('on',i===cur))};
 addEventListener('scroll',tick,{passive:true});tick();
 
 /* language */
 const bJa=$('#bJa'),bEn=$('#bEn');
-const set=l=>{document.body.classList.toggle('en',l==='en');document.documentElement.lang=l;bJa.setAttribute('aria-pressed',l==='ja');bEn.setAttribute('aria-pressed',l==='en');if(lb.classList.contains('on'))show(at);try{localStorage.setItem('yg-lang',l)}catch(e){}};
+const set=l=>{document.body.classList.toggle('en',l==='en');document.documentElement.lang=l;
+  bJa.setAttribute('aria-pressed',l==='ja');bEn.setAttribute('aria-pressed',l==='en');
+  if(lb.classList.contains('on'))show(at);try{localStorage.setItem('yg-lang',l)}catch(e){}};
 bJa.onclick=()=>set('ja');bEn.onclick=()=>set('en');
 let saved='ja';try{saved=localStorage.getItem('yg-lang')||'ja'}catch(e){}
 set(saved);
