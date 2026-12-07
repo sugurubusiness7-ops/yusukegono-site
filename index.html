@@ -473,10 +473,10 @@ footer .wrap{border-top:1px solid rgba(243,237,227,.12);padding-top:26px;display
     {s:'ninna-love',ja:'仁和寺から、愛を携えて未来へ歩いてゆく',en:'Walking Toward the Future from Ninna-ji, Carrying Love',y:2026},
     {s:'moon',ja:'私たちが見ている世界は、ほんの一部なのかもしれない',en:'Perhaps What We See Is Only a Small Part of the World',y:2019}
   ];
-  $('#gal').innerHTML=works.map((w,i)=>`<figure class="rv"><button data-w="${i}" aria-label="${esc(w.ja)}を拡大"><img src="img/art/${esc(w.s)}-1200.jpg" srcset="img/art/${esc(w.s)}-1200.jpg 1200w, img/art/${esc(w.s)}-2400.jpg 2400w" sizes="${i===0?'(max-width:1300px) 90vw, 1140px':'(max-width:700px) 90vw, 560px'}" alt="${esc(w.ja)}" loading="lazy"></button><figcaption><b><span lang="ja">${esc(w.ja)}</span><span lang="en">${esc(w.en)}</span></b><i><span lang="ja">${esc(w.en)}　</span>${w.y}</i></figcaption></figure>`).join('');
+  $('#gal').innerHTML=works.map((w,i)=>`<figure class="rv"><button data-w="${i}" aria-label="${esc(w.ja)}を拡大"><img src="img/art/${esc(w.s)}-1200.jpg?v=2" srcset="img/art/${esc(w.s)}-1200.jpg?v=2 1200w, img/art/${esc(w.s)}-2400.jpg?v=2 2400w" sizes="${i===0?'(max-width:1300px) 90vw, 1140px':'(max-width:700px) 90vw, 560px'}" alt="${esc(w.ja)}" loading="lazy"></button><figcaption><b><span lang="ja">${esc(w.ja)}</span><span lang="en">${esc(w.en)}</span></b><i><span lang="ja">${esc(w.en)}　</span>${w.y}</i></figcaption></figure>`).join('');
 
   /* lightbox: works + any img[data-zoom] */
-  const zoomables=()=>[...works.map(w=>({src:`img/art/${w.s}-2400.jpg`,ja:`${w.ja}　${w.y}`,en:`${w.en}, ${w.y}`})),...$$('img[data-zoom]').map(i=>({src:i.dataset.zoom,ja:i.alt,en:''}))];
+  const zoomables=()=>[...works.map(w=>({src:`img/art/${w.s}-2400.jpg?v=2`,ja:`${w.ja}　${w.y}`,en:`${w.en}, ${w.y}`})),...$$('img[data-zoom]').map(i=>({src:i.dataset.zoom,ja:i.alt,en:''}))];
   let list=[],idx=0,lastFocus=null;
   const lb=$('#lb'),lbImg=$('#lbImg'),lbCap=$('#lbCap');
   const show=i=>{idx=(i+list.length)%list.length;const z=list[idx];lbImg.src=z.src;lbImg.alt=z.ja;lbCap.textContent=document.body.classList.contains('en')&&z.en?z.en:z.ja};
