@@ -18,6 +18,7 @@
 <meta property="og:locale" content="ja_JP">
 <meta property="og:locale:alternate" content="en_US">
 <link rel="alternate" hreflang="ja" href="https://yusukegono.com/">
+<link rel="alternate" hreflang="en" href="https://yusukegono.com/en/">
 <link rel="alternate" hreflang="x-default" href="https://yusukegono.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
@@ -114,20 +115,20 @@ html.js .cluster.seen,html.js body.nomo .cluster{opacity:1;transform:none}
 .lv-h p{font-size:clamp(14px,1.15vw,16.5px);color:var(--dim);letter-spacing:-.005em;max-width:30em;text-align:right}
 @media(max-width:760px){.lv-h{flex-direction:column;gap:12px}.lv-h p{text-align:left}}
 .essay{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(26px,3.2vw,56px) clamp(24px,3vw,52px);align-items:end}
-.essay figure:nth-of-type(1){grid-column:1/7}
-.essay figure:nth-of-type(2){grid-column:8/13}
-.essay figure:nth-of-type(3){grid-column:3/12;margin-top:clamp(18px,3vh,46px)}
+.essay figure:nth-of-type(1){grid-column:1/6}
+.essay figure:nth-of-type(2){grid-column:7/13}
 .lives img{width:100%;height:auto;display:block;box-shadow:0 30px 70px -34px rgba(0,0,0,.95)}
 .lives figcaption{margin-top:11px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.34)}
 .lives figcaption:empty{display:none}
 .sp-head{display:flex;padding-block:clamp(54px,9vh,112px) clamp(20px,3vh,34px)}
 .sp-head p{display:flex;align-items:baseline;gap:14px;font-size:clamp(15px,1.3vw,18px);letter-spacing:-.01em}
-.sp-head i{font-style:normal;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.34);
-  border:1px solid var(--line);border-radius:2px;padding:3px 7px}
-.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,30px);align-items:start}
+.sp-head i{font-style:normal;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.34)}
+.trio{display:grid;grid-template-columns:repeat(12,1fr)}
+.trio figure{grid-column:3/12}
 @media(max-width:900px){
-  .essay,.trio{grid-template-columns:1fr;gap:clamp(30px,5vh,52px)}
-  .essay figure:nth-of-type(1),.essay figure:nth-of-type(2),.essay figure:nth-of-type(3){grid-column:1/-1;margin-top:0}
+  .essay{grid-template-columns:1fr;gap:clamp(30px,5vh,52px)}
+  .trio figure{grid-column:1/-1}
+  .essay figure:nth-of-type(1),.essay figure:nth-of-type(2){grid-column:1/-1;margin-top:0}
 }
 html.js .lives figure{opacity:0;transform:translateY(22px);transition:opacity 1s cubic-bezier(.2,.7,.25,1),transform 1s cubic-bezier(.2,.7,.25,1)}
 html.js .lives figure.seen,html.js body.nomo .lives figure{opacity:1;transform:none}
@@ -138,6 +139,7 @@ html.js .lives figure.seen,html.js body.nomo .lives figure{opacity:1;transform:n
 .say img{width:100%;height:auto;display:block;box-shadow:0 36px 90px -40px rgba(0,0,0,.95)}
 .say p{margin-top:clamp(30px,5vh,62px);font-size:clamp(18px,2.1vw,33px);line-height:1.62;letter-spacing:-.025em;max-width:26em}
 .say [lang=en]{letter-spacing:-.015em}
+body.en .say p{max-width:34em;text-wrap:balance}
 @media(max-width:760px){.say p br{display:none}.say p{line-height:1.75}}
 html.js .say{opacity:0;transform:translateY(24px);transition:opacity 1.1s cubic-bezier(.2,.7,.25,1),transform 1.1s cubic-bezier(.2,.7,.25,1)}
 html.js .say.seen,html.js body.nomo .say{opacity:1;transform:none}
@@ -243,7 +245,7 @@ html.js .say.seen,html.js body.nomo .say{opacity:1;transform:none}
   <ul>
     <li><a href="#works"><span lang="ja">作品</span><span lang="en">Works</span></a></li>
     <li><a href="#exhibition"><span lang="ja">展示</span><span lang="en">Exhibition</span></a></li>
-    <li><a href="#lives"><span lang="ja">空間</span><span lang="en">In space</span></a></li>
+    <li><a href="#lives"><span lang="ja">空間</span><span lang="en">Places</span></a></li>
     <li><a href="#about"><span lang="ja">作家</span><span lang="en">About</span></a></li>
     <li><a href="#contact"><span lang="ja">連絡先</span><span lang="en">Contact</span></a></li>
   </ul>
@@ -254,7 +256,7 @@ html.js .say.seen,html.js body.nomo .say{opacity:1;transform:none}
   <div class="row">
   <h1>Yusuke Gono</h1>
   <div class="in">
-    <button data-w="0" aria-label="向こう側の世界と、ここで待ち合わせる"><img src="img/art/meeting-1200.jpg?v=2" srcset="img/art/meeting-1200.jpg?v=2 1200w, img/art/meeting-2400.jpg?v=2 2400w" sizes="(max-width:900px) 92vw, 1100px" alt="向こう側の世界と、ここで待ち合わせる" fetchpriority="high"></button>
+    <button data-w="0" aria-label="向こう側の世界と、ここで待ち合わせる"><img src="/img/art/meeting-1200.jpg?v=2" srcset="/img/art/meeting-1200.jpg?v=2 1200w, /img/art/meeting-2400.jpg?v=2 2400w" sizes="(max-width:900px) 92vw, 1100px" alt="向こう側の世界と、ここで待ち合わせる" fetchpriority="high"></button>
     <div class="label">
       <h2><span lang="ja">向こう側の世界と、ここで待ち合わせる</span><span lang="en">Meeting the World Beyond, Right Here</span><span class="alt" lang="ja">Meeting the World Beyond, Right Here</span></h2>
       <p class="yr">2026</p>
@@ -266,32 +268,32 @@ html.js .say.seen,html.js body.nomo .say{opacity:1;transform:none}
 <main>
 
 <section class="say" aria-labelledby="h-say">
-  <figure class="wrap"><picture><source media="(min-width:761px)" srcset="img/layer-1200.jpg 1200w, img/layer-1452.jpg 1452w" sizes="1480px"><img src="img/layer-sp-900.jpg" sizes="92vw" alt="透けた色が重なり、交わったところに別の色が生まれている作品の細部" loading="lazy" width="900" height="818"></picture></figure>
+  <figure class="wrap"><picture><source media="(min-width:761px)" srcset="/img/layer-1200.jpg 1200w, /img/layer-1452.jpg 1452w" sizes="1480px"><img src="/img/layer-sp-900.jpg" sizes="92vw" alt="透けた色が重なり、交わったところに別の色が生まれている作品の細部" loading="lazy" width="900" height="818"></picture></figure>
   <div class="wrap"><p id="h-say">
     <span lang="ja">重なった色は、ひとつずつでは生まれない新しい色をつくる。<br>人と人の関係も同じだと考えている。</span>
-    <span lang="en">Overlapping colours make a colour that neither could make alone.<br>He thinks relationships between people work the same way.</span>
+    <span lang="en">Layered colours make a colour that neither could make alone.<br>He thinks people are no different.</span>
   </p></div>
 </section>
 
 <section class="exh" id="exhibition" aria-labelledby="h-ex">
   <div class="exh-open">
-    <div class="bed" id="bed"><picture><source media="(min-width:901px)" srcset="img/ex-bed.jpg"><img src="img/ex-bed-900.jpg" srcset="img/ex-bed-900.jpg 900w, img/ex-bed-1512.jpg 1512w" sizes="100vw" alt="" fetchpriority="low"></picture></div>
+    <div class="bed" id="bed"><picture><source media="(min-width:901px)" srcset="/img/ex-bed.jpg"><img src="/img/ex-bed-900.jpg" srcset="/img/ex-bed-900.jpg 900w, /img/ex-bed-1512.jpg 1512w" sizes="100vw" alt="" fetchpriority="low"></picture></div>
     <div class="in wrap">
       <p class="kick"><span lang="ja">個展　2026</span><span lang="en">Solo exhibition · 2026</span></p>
       <h2 id="h-ex"><span lang="ja">世界は繋がってゆく</span><span lang="en">The World Keeps Coming Together</span></h2>
       <p class="alt" lang="ja">The World Keeps Coming Together</p>
       <div class="foot">
-        <span lang="ja">世界遺産 仁和寺　御殿「黒書院」　京都</span><span lang="en">Kuroshoin, Goten, Ninnaji Temple, Kyoto</span>
+        <span lang="ja">世界遺産 仁和寺　御殿「黒書院」　京都</span><span lang="en">Kuroshoin, Ninna-ji (UNESCO World Heritage), Kyoto</span>
         <span lang="ja">2026.11.21 — 12.06　16日間</span><span lang="en">21 Nov – 6 Dec 2026 · 16 days</span>
       </div>
     </div>
   </div>
 
-  <figure class="bleed"><img src="img/ex-room-2400.jpg" srcset="img/ex-room-1200.jpg 1200w, img/ex-room-2400.jpg 2400w" sizes="100vw" alt="障子を開けた黒書院。畳に日が差し、卓上に作品が並ぶ" loading="lazy"></figure>
+  <figure class="bleed"><img src="/img/ex-room-2400.jpg" srcset="/img/ex-room-1200.jpg 1200w, /img/ex-room-2400.jpg 2400w" sizes="100vw" alt="障子を開けた黒書院。畳に日が差し、卓上に作品が並ぶ" loading="lazy"></figure>
 
   <div class="reel" id="reel">
     <div class="box" id="box">
-      <img src="img/film-still.jpg" alt="展覧会映像の一場面。黒書院の畳とイーゼルに掛けた作品">
+      <img src="/img/film-still.jpg" alt="展覧会映像の一場面。黒書院の畳とイーゼルに掛けた作品">
       <video id="pv" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
       <video id="film" playsinline controls preload="none"></video>
       <div class="fr">
@@ -305,14 +307,14 @@ html.js .say.seen,html.js body.nomo .say{opacity:1;transform:none}
     </p>
   </div>
   <div class="trip">
-    <img src="img/ex-easels-1200.jpg" srcset="img/ex-easels-1200.jpg 1200w, img/ex-easels-2400.jpg 2400w" sizes="(max-width:760px) 100vw, 34vw" alt="イーゼルに掛けた2点の作品の間に立つYusuke Gono" loading="lazy">
-    <img src="img/room-fusuma-1600.jpg" srcset="img/room-fusuma-800.jpg 800w, img/room-fusuma-1600.jpg 1600w" sizes="(max-width:760px) 100vw, 34vw" alt="襖の向こうで作品を眺める来場者の後ろ姿" loading="lazy">
-    <img src="img/ex-artist-1200.jpg" srcset="img/ex-artist-1200.jpg 1200w, img/ex-artist-2400.jpg 2400w" sizes="(max-width:760px) 100vw, 34vw" alt="卓上に並べた作品を前に話すYusuke Gono" loading="lazy">
+    <img src="/img/ex-easels-1200.jpg" srcset="/img/ex-easels-1200.jpg 1200w, /img/ex-easels-2400.jpg 2400w" sizes="(max-width:760px) 100vw, 34vw" alt="イーゼルに掛けた2点の作品の間に立つYusuke Gono" loading="lazy">
+    <img src="/img/room-fusuma-1600.jpg" srcset="/img/room-fusuma-800.jpg 800w, /img/room-fusuma-1600.jpg 1600w" sizes="(max-width:760px) 100vw, 34vw" alt="襖の向こうで作品を眺める来場者の後ろ姿" loading="lazy">
+    <img src="/img/ex-artist-1200.jpg" srcset="/img/ex-artist-1200.jpg 1200w, /img/ex-artist-2400.jpg 2400w" sizes="(max-width:760px) 100vw, 34vw" alt="卓上に並べた作品を前に話すYusuke Gono" loading="lazy">
   </div>
 
-  <figure class="bleed"><img src="img/ex-table-2400.jpg" srcset="img/ex-table-1200.jpg 1200w, img/ex-table-2400.jpg 2400w" sizes="100vw" alt="長机に並ぶ額装作品" loading="lazy"></figure>
+  <figure class="bleed"><img src="/img/ex-table-2400.jpg" srcset="/img/ex-table-1200.jpg 1200w, /img/ex-table-2400.jpg 2400w" sizes="100vw" alt="長机に並ぶ額装作品" loading="lazy"></figure>
 
-  <figure class="bleed"><img src="img/ex-engawa-2400.jpg" srcset="img/ex-engawa-1200.jpg 1200w, img/ex-engawa-2400.jpg 2400w" sizes="100vw" alt="縁側に置かれた額装作品と、苔むした庭" loading="lazy"></figure>
+  <figure class="bleed"><img src="/img/ex-engawa-2400.jpg" srcset="/img/ex-engawa-1200.jpg 1200w, /img/ex-engawa-2400.jpg 2400w" sizes="100vw" alt="縁側に置かれた額装作品と、苔むした庭" loading="lazy"></figure>
 
 </section>
 
@@ -322,23 +324,23 @@ html.js .say.seen,html.js body.nomo .say{opacity:1;transform:none}
   <p>2018 — 2026</p>
 </div>
 <div id="idx">
-<section class="w lit wrap" style="--c:247,219,30"><div class="in"><button data-w="6" aria-label="仁和寺から、愛を携えて未来へ歩いてゆく"><img src="img/art/ninna-love-1200.jpg?v=2" srcset="img/art/ninna-love-1200.jpg?v=2 1200w, img/art/ninna-love-2400.jpg?v=2 2400w" sizes="(max-width:900px) 92vw, 1200px" alt="仁和寺から、愛を携えて未来へ歩いてゆく" loading="lazy" width="1200" height="848"></button><div class="label"><h2><span lang="ja">仁和寺から、愛を携えて未来へ歩いてゆく</span><span lang="en">Walking Toward the Future from Ninna-ji, Carrying Love</span><span class="alt" lang="ja">Walking Toward the Future from Ninna-ji, Carrying Love</span></h2><p class="yr">2026</p></div></div></section>
-<section class="w lit wrap" style="--c:247,157,30"><div class="in"><button data-w="2" aria-label="まだ出会っていない誰かとも、同じ未来をつくっている"><img src="img/art/yet-to-meet-1200.jpg?v=2" srcset="img/art/yet-to-meet-1200.jpg?v=2 1200w, img/art/yet-to-meet-2400.jpg?v=2 2400w" sizes="(max-width:900px) 92vw, 1200px" alt="まだ出会っていない誰かとも、同じ未来をつくっている" loading="lazy" width="1200" height="849"></button><div class="label"><h2><span lang="ja">まだ出会っていない誰かとも、同じ未来をつくっている</span><span lang="en">We Are Creating the Same Future with Those We Have Yet to Meet</span><span class="alt" lang="ja">We Are Creating the Same Future with Those We Have Yet to Meet</span></h2><p class="yr">2026</p></div></div></section>
-<section class="w lit wrap" style="--c:30,247,228"><div class="in"><button data-w="1" aria-label="はじまりには自然があり、今も私たちはともに芽吹いている"><img src="img/art/nature-1200.jpg?v=2" srcset="img/art/nature-1200.jpg?v=2 1200w, img/art/nature-2400.jpg?v=2 2400w" sizes="(max-width:900px) 92vw, 1200px" alt="はじまりには自然があり、今も私たちはともに芽吹いている" loading="lazy" width="1200" height="848"></button><div class="label"><h2><span lang="ja">はじまりには自然があり、今も私たちはともに芽吹いている</span><span lang="en">In the Beginning Was Nature, and Together We Still Bloom</span><span class="alt" lang="ja">In the Beginning Was Nature, and Together We Still Bloom</span></h2><p class="yr">2026</p></div></div></section>
-<div class="cluster c3 wrap"><div class="cl lit" style="--c:247,169,43"><button data-w="3" aria-label="愛は形を変えながら、世界じゅうに広がってゆく"><img src="img/art/love-shape-1200.jpg?v=2" srcset="img/art/love-shape-1200.jpg?v=2 1200w, img/art/love-shape-2400.jpg?v=2 2400w" sizes="(max-width:900px) 92vw, 33vw" alt="愛は形を変えながら、世界じゅうに広がってゆく" loading="lazy" width="1200" height="849"></button><h3><span lang="ja">愛は形を変えながら、世界じゅうに広がってゆく</span><span lang="en">Love Changes Shape as It Spreads Across the World</span></h3><p class="yr">2026</p></div><div class="cl lit" style="--c:247,228,30"><button data-w="4" aria-label="アクエンアテンのまなざし、時を越えて"><img src="img/art/akhenaten-1200.jpg?v=2" srcset="img/art/akhenaten-1200.jpg?v=2 1200w, img/art/akhenaten-2400.jpg?v=2 2400w" sizes="(max-width:900px) 92vw, 33vw" alt="アクエンアテンのまなざし、時を越えて" loading="lazy" width="1200" height="848"></button><h3><span lang="ja">アクエンアテンのまなざし、時を越えて</span><span lang="en">Akhenaten’s Gaze Across Time</span></h3><p class="yr">2026</p></div><div class="cl lit" style="--c:247,127,30"><button data-w="5" aria-label="芸術は長く、人生は短し"><img src="img/art/ars-longa-1200.jpg?v=2" srcset="img/art/ars-longa-1200.jpg?v=2 1200w, img/art/ars-longa-2400.jpg?v=2 2400w" sizes="(max-width:900px) 92vw, 33vw" alt="芸術は長く、人生は短し" loading="lazy" width="1200" height="943"></button><h3><span lang="ja">芸術は長く、人生は短し</span><span lang="en">Ars Longa, Vita Brevis</span></h3><p class="yr">2026</p></div></div>
+<section class="w lit wrap" style="--c:247,219,30"><div class="in"><button data-w="6" aria-label="仁和寺から、愛を携えて未来へ歩いてゆく"><img src="/img/art/ninna-love-1200.jpg?v=2" srcset="/img/art/ninna-love-1200.jpg?v=2 1200w, /img/art/ninna-love-2400.jpg?v=2 2400w" sizes="(max-width:900px) 92vw, 1200px" alt="仁和寺から、愛を携えて未来へ歩いてゆく" loading="lazy" width="1200" height="848"></button><div class="label"><h2><span lang="ja">仁和寺から、愛を携えて未来へ歩いてゆく</span><span lang="en">Walking Toward the Future from Ninna-ji, Carrying Love</span><span class="alt" lang="ja">Walking Toward the Future from Ninna-ji, Carrying Love</span></h2><p class="yr">2026</p></div></div></section>
+<section class="w lit wrap" style="--c:247,157,30"><div class="in"><button data-w="2" aria-label="まだ出会っていない誰かとも、同じ未来をつくっている"><img src="/img/art/yet-to-meet-1200.jpg?v=2" srcset="/img/art/yet-to-meet-1200.jpg?v=2 1200w, /img/art/yet-to-meet-2400.jpg?v=2 2400w" sizes="(max-width:900px) 92vw, 1200px" alt="まだ出会っていない誰かとも、同じ未来をつくっている" loading="lazy" width="1200" height="849"></button><div class="label"><h2><span lang="ja">まだ出会っていない誰かとも、同じ未来をつくっている</span><span lang="en">We Are Creating the Same Future with Those We Have Yet to Meet</span><span class="alt" lang="ja">We Are Creating the Same Future with Those We Have Yet to Meet</span></h2><p class="yr">2026</p></div></div></section>
+<section class="w lit wrap" style="--c:30,247,228"><div class="in"><button data-w="1" aria-label="はじまりには自然があり、今も私たちはともに芽吹いている"><img src="/img/art/nature-1200.jpg?v=2" srcset="/img/art/nature-1200.jpg?v=2 1200w, /img/art/nature-2400.jpg?v=2 2400w" sizes="(max-width:900px) 92vw, 1200px" alt="はじまりには自然があり、今も私たちはともに芽吹いている" loading="lazy" width="1200" height="848"></button><div class="label"><h2><span lang="ja">はじまりには自然があり、今も私たちはともに芽吹いている</span><span lang="en">In the Beginning Was Nature, and Together We Still Bloom</span><span class="alt" lang="ja">In the Beginning Was Nature, and Together We Still Bloom</span></h2><p class="yr">2026</p></div></div></section>
+<div class="cluster c3 wrap"><div class="cl lit" style="--c:247,169,43"><button data-w="3" aria-label="愛は形を変えながら、世界じゅうに広がってゆく"><img src="/img/art/love-shape-1200.jpg?v=2" srcset="/img/art/love-shape-1200.jpg?v=2 1200w, /img/art/love-shape-2400.jpg?v=2 2400w" sizes="(max-width:900px) 92vw, 33vw" alt="愛は形を変えながら、世界じゅうに広がってゆく" loading="lazy" width="1200" height="849"></button><h3><span lang="ja">愛は形を変えながら、世界じゅうに広がってゆく</span><span lang="en">Love Changes Shape as It Spreads Across the World</span></h3><p class="yr">2026</p></div><div class="cl lit" style="--c:247,228,30"><button data-w="4" aria-label="アクエンアテンのまなざし、時を越えて"><img src="/img/art/akhenaten-1200.jpg?v=2" srcset="/img/art/akhenaten-1200.jpg?v=2 1200w, /img/art/akhenaten-2400.jpg?v=2 2400w" sizes="(max-width:900px) 92vw, 33vw" alt="アクエンアテンのまなざし、時を越えて" loading="lazy" width="1200" height="848"></button><h3><span lang="ja">アクエンアテンのまなざし、時を越えて</span><span lang="en">Akhenaten’s Gaze Across Time</span></h3><p class="yr">2026</p></div><div class="cl lit" style="--c:247,127,30"><button data-w="5" aria-label="芸術は長く、人生は短し"><img src="/img/art/ars-longa-1200.jpg?v=2" srcset="/img/art/ars-longa-1200.jpg?v=2 1200w, /img/art/ars-longa-2400.jpg?v=2 2400w" sizes="(max-width:900px) 92vw, 33vw" alt="芸術は長く、人生は短し" loading="lazy" width="1200" height="943"></button><h3><span lang="ja">芸術は長く、人生は短し</span><span lang="en">Ars Longa, Vita Brevis</span></h3><p class="yr">2026</p></div></div>
 <p class="era wrap">2018 — 2019　<span lang="ja">初期作</span><span lang="en">Earlier work</span></p>
-<div class="cluster c4 wrap"><div class="cl lit" style="--c:126,133,145"><button data-w="7" aria-label="私たちが見ている世界は、ほんの一部なのかもしれない"><img src="img/art/moon-1200.jpg?v=2" srcset="img/art/moon-1200.jpg?v=2 1200w, img/art/moon-2400.jpg?v=2 2400w" sizes="(max-width:900px) 92vw, 25vw" alt="私たちが見ている世界は、ほんの一部なのかもしれない" loading="lazy" width="1200" height="675"></button><h3><span lang="ja">私たちが見ている世界は、ほんの一部なのかもしれない</span><span lang="en">Perhaps What We See Is Only a Small Part of the World</span></h3><p class="yr">2019</p></div><div class="cl lit" style="--c:40,60,247"><button data-w="8" aria-label="青い惑星は、見えない文明の記憶を抱きながら世界へひらいてゆく"><img src="img/art/blue-planet-1200.jpg?v=2" srcset="img/art/blue-planet-1200.jpg?v=2 1200w, img/art/blue-planet-2400.jpg?v=2 2400w" sizes="(max-width:900px) 92vw, 25vw" alt="青い惑星は、見えない文明の記憶を抱きながら世界へひらいてゆく" loading="lazy" width="1200" height="848"></button><h3><span lang="ja">青い惑星は、見えない文明の記憶を抱きながら世界へひらいてゆく</span><span lang="en">The Blue Planet Opens to the World While Carrying the Memory of an Unseen Civilization</span></h3><p class="yr">2019</p></div><div class="cl lit" style="--c:247,99,106"><button data-w="9" aria-label="それぞれの道を歩いてきたものたちが、ひとつの景色をつくっている"><img src="img/art/fuji-1200.jpg?v=2" srcset="img/art/fuji-1200.jpg?v=2 1200w, img/art/fuji-2400.jpg?v=2 2400w" sizes="(max-width:900px) 92vw, 25vw" alt="それぞれの道を歩いてきたものたちが、ひとつの景色をつくっている" loading="lazy" width="1200" height="899"></button><h3><span lang="ja">それぞれの道を歩いてきたものたちが、ひとつの景色をつくっている</span><span lang="en">A World Appears When Countless Paths Begin to Cross</span></h3><p class="yr">2019</p></div><div class="cl lit" style="--c:176,247,47"><button data-w="10" aria-label="小さな生命たちは、集まりながらひとつの景色をつくってゆく"><img src="img/art/small-lives-1200.jpg?v=2" srcset="img/art/small-lives-1200.jpg?v=2 1200w, img/art/small-lives-2400.jpg?v=2 2400w" sizes="(max-width:900px) 92vw, 25vw" alt="小さな生命たちは、集まりながらひとつの景色をつくってゆく" loading="lazy" width="1200" height="800"></button><h3><span lang="ja">小さな生命たちは、集まりながらひとつの景色をつくってゆく</span><span lang="en">Small Lives Gather and Begin to Form a Single Landscape</span></h3><p class="yr">2018</p></div></div>
+<div class="cluster c4 wrap"><div class="cl lit" style="--c:126,133,145"><button data-w="7" aria-label="私たちが見ている世界は、ほんの一部なのかもしれない"><img src="/img/art/moon-1200.jpg?v=2" srcset="/img/art/moon-1200.jpg?v=2 1200w, /img/art/moon-2400.jpg?v=2 2400w" sizes="(max-width:900px) 92vw, 25vw" alt="私たちが見ている世界は、ほんの一部なのかもしれない" loading="lazy" width="1200" height="675"></button><h3><span lang="ja">私たちが見ている世界は、ほんの一部なのかもしれない</span><span lang="en">Perhaps What We See Is Only a Small Part of the World</span></h3><p class="yr">2019</p></div><div class="cl lit" style="--c:40,60,247"><button data-w="8" aria-label="青い惑星は、見えない文明の記憶を抱きながら世界へひらいてゆく"><img src="/img/art/blue-planet-1200.jpg?v=2" srcset="/img/art/blue-planet-1200.jpg?v=2 1200w, /img/art/blue-planet-2400.jpg?v=2 2400w" sizes="(max-width:900px) 92vw, 25vw" alt="青い惑星は、見えない文明の記憶を抱きながら世界へひらいてゆく" loading="lazy" width="1200" height="848"></button><h3><span lang="ja">青い惑星は、見えない文明の記憶を抱きながら世界へひらいてゆく</span><span lang="en">The Blue Planet Opens to the World While Carrying the Memory of an Unseen Civilization</span></h3><p class="yr">2019</p></div><div class="cl lit" style="--c:247,99,106"><button data-w="9" aria-label="それぞれの道を歩いてきたものたちが、ひとつの景色をつくっている"><img src="/img/art/fuji-1200.jpg?v=2" srcset="/img/art/fuji-1200.jpg?v=2 1200w, /img/art/fuji-2400.jpg?v=2 2400w" sizes="(max-width:900px) 92vw, 25vw" alt="それぞれの道を歩いてきたものたちが、ひとつの景色をつくっている" loading="lazy" width="1200" height="899"></button><h3><span lang="ja">それぞれの道を歩いてきたものたちが、ひとつの景色をつくっている</span><span lang="en">A World Appears When Countless Paths Begin to Cross</span></h3><p class="yr">2019</p></div><div class="cl lit" style="--c:176,247,47"><button data-w="10" aria-label="小さな生命たちは、集まりながらひとつの景色をつくってゆく"><img src="/img/art/small-lives-1200.jpg?v=2" srcset="/img/art/small-lives-1200.jpg?v=2 1200w, /img/art/small-lives-2400.jpg?v=2 2400w" sizes="(max-width:900px) 92vw, 25vw" alt="小さな生命たちは、集まりながらひとつの景色をつくってゆく" loading="lazy" width="1200" height="800"></button><h3><span lang="ja">小さな生命たちは、集まりながらひとつの景色をつくってゆく</span><span lang="en">Small Lives Gather and Begin to Form a Single Landscape</span></h3><p class="yr">2018</p></div></div>
 </div>
 <p class="more wrap"><span lang="ja">ほかの作品は Instagram で　</span><span lang="en">More work on Instagram　</span><a href="https://www.instagram.com/gonoyusuke/" target="_blank" rel="noopener">@gonoyusuke</a></p>
 
 <section class="lives" id="lives" aria-labelledby="h-lv">
-  <div class="wrap wh lv-h"><h2 id="h-lv"><span lang="ja">作品のある場所</span><span lang="en">Where the work lives</span></h2><p><span lang="ja">手のひらの画面から、誰かの家の壁へ。</span><span lang="en">From a screen in the hand to a wall in someone’s home.</span></p></div>
+  <div class="wrap wh lv-h"><h2 id="h-lv"><span lang="ja">作品のある場所</span><span lang="en">Where the work lives</span></h2><p><span lang="ja">買った人の家で、絵は毎日ここにいる。</span><span lang="en">Bought, taken home, and there every day.</span></p></div>
   <div class="wrap essay">
-<figure><img src="img/live/live-city-900.jpg" srcset="img/live/live-city-900.jpg 900w" sizes="(max-width:900px) 92vw, 42vw" alt="渋谷の夜、タブレットに描かれた作品" loading="lazy" width="900" height="1125"></figure><figure><img src="img/live/live-wall-900.jpg" srcset="img/live/live-wall-900.jpg 900w" sizes="(max-width:900px) 92vw, 38vw" alt="照明の下に掛けられた額装作品" loading="lazy" width="900" height="1125"></figure><figure><img src="img/live/live-table-1700.jpg" srcset="img/live/live-table-900.jpg 900w, img/live/live-table-1700.jpg 1700w" sizes="(max-width:900px) 92vw, 72vw" alt="食卓の脇に置かれた額装作品" loading="lazy" width="1700" height="1133"></figure>
+<figure><img src="/img/live/live-wall-900.jpg" srcset="/img/live/live-wall-900.jpg 900w" sizes="(max-width:900px) 92vw, 40vw" alt="照明の下に掛けられた額装作品" loading="lazy" width="900" height="1125"></figure><figure><img src="/img/live/live-table-1700.jpg" srcset="/img/live/live-table-900.jpg 900w, /img/live/live-table-1700.jpg 1700w" sizes="(max-width:900px) 92vw, 48vw" alt="食卓の脇に置かれた額装作品" loading="lazy" width="1700" height="1133"></figure>
   </div>
-  <div class="wrap sp-head"><p><span lang="ja">空間への展開</span><span lang="en">In space</span><i lang="ja">イメージ</i><i lang="en">Simulation</i></p></div>
+  <div class="wrap sp-head"><p><span lang="ja">空間への展開</span><span lang="en">In spaces</span><i lang="ja">イメージ</i><i lang="en">Simulation</i></p></div>
   <div class="wrap trio">
-<figure><img src="img/live/space-home-900.jpg" srcset="img/live/space-home-900.jpg 900w" sizes="(max-width:900px) 92vw, 30vw" alt="住空間に掛けた作品のイメージ" loading="lazy" width="900" height="600"></figure><figure><img src="img/live/space-cafe-900.jpg" srcset="img/live/space-cafe-900.jpg 900w" sizes="(max-width:900px) 92vw, 30vw" alt="店舗空間に掛けた作品のイメージ" loading="lazy" width="900" height="600"></figure><figure><img src="img/live/space-office-900.jpg" srcset="img/live/space-office-900.jpg 900w" sizes="(max-width:900px) 92vw, 30vw" alt="オフィス空間に掛けた作品のイメージ" loading="lazy" width="900" height="600"></figure>
+<figure><img src="/img/live/space-cafe-900.jpg" srcset="/img/live/space-cafe-900.jpg 900w" sizes="(max-width:900px) 92vw, 70vw" alt="店舗空間に掛けた作品のイメージ" loading="lazy" width="900" height="600"></figure>
   </div>
 </section>
 
@@ -352,12 +354,12 @@ html.js .say.seen,html.js body.nomo .say{opacity:1;transform:none}
     <div class="bio">
       <div>
         <div lang="ja">
-          <p>幼少期を海外で過ごし、大学で哲学を学ぶ。二十歳の頃、手の中のスマートフォンで絵を描き始めた。のちにタブレットへ移り、美術教育を受けないまま、独自の色とかたちを育ててきた。</p>
+          <p>幼少期を海外で過ごし、大学で哲学を学ぶ。二十歳の頃、手の中のスマートフォンで絵を描き始めた。のちにタブレットへ移り、独学で、自分の色とかたちを育ててきた。</p>
           <p>コーヒー、小説、自然、宇宙。日々の好奇心を、葉や手、ハートのようなかたちに置き換え、色を何層にも重ねていく。重なった色は、ひとつずつでは生まれない新しい色をつくる。人と人の関係も同じだと考えている。</p>
           <p>完成した絵の意味は決めない。見る人がそれぞれの記憶を重ねたとき、作品ははじめて完成し、別の誰かと繋がってゆく。</p>
         </div>
         <div lang="en">
-          <p>Raised partly overseas, Yusuke Gono studied philosophy at university. At around twenty he began drawing on the smartphone in his hand, later moving to a tablet, and without formal art training has built a language of colour and form entirely his own.</p>
+          <p>Raised partly overseas, Yusuke Gono studied philosophy at university. At around twenty he began drawing on the smartphone in his hand, later moving to a tablet. Self-taught, he has built a language of colour and form entirely his own.</p>
           <p>Coffee, novels, nature, outer space: he turns everyday curiosity into leaf-, hand- and heart-like forms, layering colour upon colour. Overlapping colours make new ones that no single colour could. He thinks relationships between people work the same way.</p>
           <p>He does not fix what a finished picture means. A work is completed only when viewers lay their own memories over it, and through them it connects with someone else.</p>
         </div>
@@ -365,12 +367,12 @@ html.js .say.seen,html.js body.nomo .say{opacity:1;transform:none}
           <dt lang="ja">技法</dt><dt lang="en">Medium</dt>
           <dd><span lang="ja">デジタルペインティング（スマートフォン、タブレット）</span><span lang="en">Digital painting on smartphone and tablet</span></dd>
           <dt lang="ja">個展</dt><dt lang="en">Solo</dt>
-          <dd><span lang="ja">2026　世界は繋がってゆく　世界遺産 仁和寺 黒書院、京都</span><span lang="en">2026 The World Keeps Coming Together, Ninnaji Temple, Kyoto</span></dd>
+          <dd><span lang="ja">2026　世界は繋がってゆく　世界遺産 仁和寺 黒書院、京都</span><span lang="en">2026 The World Keeps Coming Together, Ninna-ji, Kyoto</span></dd>
           <dt lang="ja">次の展示</dt><dt lang="en">Next</dt>
           <dd><span lang="ja">準備中</span><span lang="en">In preparation</span></dd>
         </dl>
       </div>
-      <img src="img/yusuke-engawa-1600.jpg" srcset="img/yusuke-engawa-800.jpg 800w, img/yusuke-engawa-1600.jpg 1600w" sizes="(max-width:920px) 88vw, 330px" alt="仁和寺の回廊に腰かけ、作品を手にするYusuke Gono" loading="lazy">
+      <img src="/img/yusuke-engawa-1600.jpg" srcset="/img/yusuke-engawa-800.jpg 800w, /img/yusuke-engawa-1600.jpg 1600w" sizes="(max-width:920px) 88vw, 330px" alt="仁和寺の回廊に腰かけ、作品を手にするYusuke Gono" loading="lazy">
     </div>
   </section>
 
@@ -389,7 +391,7 @@ html.js .say.seen,html.js body.nomo .say{opacity:1;transform:none}
     </div>
     <footer>
       <span>© 2026 Yusuke Gono　yusukegono.com</span>
-      <span lang="ja">写真・映像　野口 俊</span><span lang="en">Photography and film: Suguru Noguchi</span>
+      <span lang="ja">写真・映像　野口 俊</span><span lang="en">Photography and film by Suguru Noguchi</span>
     </footer>
   </section>
 </div>
@@ -429,7 +431,7 @@ else{const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting)
 
 /* lightbox */
 const lb=$('#lb'),lbi=$('#lbi'),lbc=$('#lbc');let at=0,back=null;
-const show=i=>{at=(i+W.length)%W.length;const w=W[at];lbi.src='img/art/'+w.s+'-2400.jpg?v=2';lbi.alt=w.ja;
+const show=i=>{at=(i+W.length)%W.length;const w=W[at];lbi.src='/img/art/'+w.s+'-2400.jpg?v=2';lbi.alt=w.ja;
   lbc.textContent=document.body.classList.contains('en')?w.en+', '+w.y:w.ja+'　'+w.y};
 const open=i=>{back=document.activeElement;show(i);lb.classList.add('on');document.body.style.overflow='hidden';$('#lbx').focus()};
 const shut=()=>{lb.classList.remove('on');document.body.style.overflow='';back&&back.focus&&back.focus()};
@@ -446,18 +448,18 @@ new IntersectionObserver((es,o)=>{es.forEach(e=>{if(!e.isIntersecting)return;o.d
   const v=document.createElement('video');
   v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.preload='auto';
   v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');
-  v.src=(navigator.connection&&navigator.connection.saveData)?'media/hero-960.mp4':'media/hero-1920.mp4';
+  v.src=(navigator.connection&&navigator.connection.saveData)?'/media/hero-960.mp4':'/media/hero-1920.mp4';
   bed.appendChild(v);v.play().catch(()=>{})})},{rootMargin:'400px'}).observe(ex);
 
 const box=$('#box'),pv=$('#pv');
 $('#go').onclick=()=>{pv.pause();box.classList.remove('pv');
-  if(!film.src)film.src=innerWidth>=900?'media/film-1080.mp4':'media/film-720.mp4';
+  if(!film.src)film.src=innerWidth>=900?'/media/film-1080.mp4':'/media/film-720.mp4';
   reel.classList.add('on');film.play().catch(()=>{})};
 /* a pointer resting on the frame wakes the film, the way a thumbnail does */
 if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   let hold=null;
   box.addEventListener('pointerenter',()=>{if(reel.classList.contains('on'))return;
-    hold=setTimeout(()=>{if(!pv.src)pv.src='media/preview-960.mp4';
+    hold=setTimeout(()=>{if(!pv.src)pv.src='/media/preview-960.mp4';
       pv.play().then(()=>box.classList.add('pv')).catch(()=>{})},380)});
   box.addEventListener('pointerleave',()=>{clearTimeout(hold);box.classList.remove('pv');pv.pause()});
 }
@@ -484,12 +486,26 @@ addEventListener('scroll',()=>{tick();past()},{passive:true});tick();past();
 
 /* language */
 const bJa=$('#bJa'),bEn=$('#bEn');
-const set=l=>{document.body.classList.toggle('en',l==='en');document.documentElement.lang=l;
+const META={
+ ja:{t:'Yusuke Gono（後野祐介）| デジタルアーティスト',
+     d:'Yusuke Gono（後野祐介 / ごの ゆうすけ）公式サイト yusukegono.com。スマートフォンとタブレットで描くデジタルペインティング。2026年、世界遺産 仁和寺 黒書院にて個展「世界は繋がってゆく」。',
+     u:'https://yusukegono.com/'},
+ en:{t:'Yusuke Gono — Digital Artist',
+     d:'Yusuke Gono, digital artist. Paintings made on a smartphone and tablet. In 2026, a solo exhibition at Ninna-ji, a UNESCO World Heritage site in Kyoto.',
+     u:'https://yusukegono.com/en/'}};
+const set=(l,moved)=>{document.body.classList.toggle('en',l==='en');document.documentElement.lang=l;
   bJa.setAttribute('aria-pressed',l==='ja');bEn.setAttribute('aria-pressed',l==='en');
+  const m=META[l]; document.title=m.t;
+  const de=document.querySelector('meta[name=description]'); if(de)de.content=m.d;
+  const ca=document.querySelector('link[rel=canonical]'); if(ca)ca.href=m.u;
+  const og=document.querySelector('meta[property="og:url"]'); if(og)og.content=m.u;
+  if(moved){try{history.replaceState(null,'',l==='en'?'/en/':'/')}catch(e){}}
   if(lb.classList.contains('on'))show(at);try{localStorage.setItem('yg-lang',l)}catch(e){}};
-bJa.onclick=()=>set('ja');bEn.onclick=()=>set('en');
-let saved='ja';try{saved=localStorage.getItem('yg-lang')||'ja'}catch(e){}
-set(saved);
+bJa.onclick=()=>set('ja',1);bEn.onclick=()=>set('en',1);
+let init=/^\/en(\/|$)/.test(location.pathname)?'en':null;
+if(!init){try{init=localStorage.getItem('yg-lang')}catch(e){}}
+if(!init){const n=(navigator.languages&&navigator.languages[0])||navigator.language||'ja';init=/^ja/i.test(n)?'ja':'en'}
+set(init);
 }
 </script>
 </body>
