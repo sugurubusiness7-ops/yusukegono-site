@@ -77,9 +77,9 @@ html.js body.past .nav .me{opacity:1;pointer-events:auto}
 @keyframes slide{0%{transform:scaleX(0);transform-origin:left}45%{transform:scaleX(1);transform-origin:left}55%{transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
 
 /* a work */
-.w{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-block:calc(var(--nav) + 5vh) 6vh}
+.w{display:flex;flex-direction:column;justify-content:center;padding-block:clamp(60px,9vh,130px) clamp(60px,9vh,130px)}
 .w .in{width:fit-content;max-width:100%;margin-inline:auto}
-.w img{max-height:71svh;width:auto;height:auto;max-width:100%;object-fit:contain;box-shadow:0 0 110px 18px rgba(var(--c),.26),0 44px 96px -34px rgba(0,0,0,.9)}
+.w img{max-height:74svh;width:auto;height:auto;max-width:100%;object-fit:contain;box-shadow:0 0 110px 18px rgba(var(--c),.26),0 44px 96px -34px rgba(0,0,0,.9)}
 .w button{all:unset;cursor:zoom-in;display:block;max-width:100%}
 .w .label{display:flex;align-items:flex-end;justify-content:space-between;gap:20px 40px;margin-top:clamp(18px,2.4vh,30px);padding-top:15px;border-top:1px solid var(--line)}
 .w h2{font-size:clamp(18px,2.05vw,31px);font-weight:400;line-height:1.38;letter-spacing:-.01em;max-width:24em}
@@ -89,6 +89,11 @@ html.js body.past .nav .me{opacity:1;pointer-events:auto}
   .lit::before{width:min(138%,760px);aspect-ratio:1.22;top:38%;
     background:radial-gradient(closest-side,rgba(var(--c),.58),rgba(var(--c),.26) 40%,rgba(var(--c),.08) 62%,transparent 78%)}
   .w img,.open .in img{box-shadow:0 0 64px 10px rgba(var(--c),.36),0 26px 56px -24px rgba(0,0,0,.9)}}
+/* 主要作3点は大→中→小。次のまとめへ自然につながり、序列も読める */
+#idx .w:nth-of-type(1) img{max-height:82svh}
+#idx .w:nth-of-type(2) img{max-height:70svh}
+#idx .w:nth-of-type(3) img{max-height:60svh}
+@media(max-width:760px){#idx .w:nth-of-type(1) img,#idx .w:nth-of-type(2) img,#idx .w:nth-of-type(3) img{max-height:58svh}}
 html.js .w .in{opacity:0;transform:translateY(26px);transition:opacity 1s cubic-bezier(.2,.7,.25,1),transform 1s cubic-bezier(.2,.7,.25,1)}
 html.js .w.seen .in,html.js body.nomo .w .in{opacity:1;transform:none}
 
@@ -164,13 +169,16 @@ html.js .say.seen,html.js body.nomo .say{opacity:1;transform:none}
 .kick{font-size:13px;letter-spacing:.2em;margin-bottom:clamp(14px,2vh,22px);font-variant-numeric:tabular-nums}
 .exh h2{font-size:clamp(36px,6.4vw,94px);font-weight:400;letter-spacing:-.032em;line-height:1}
 .exh .foot{display:flex;flex-wrap:wrap;gap:10px 44px;margin-top:clamp(26px,4vh,48px);padding-top:20px;border-top:1px solid var(--line);font-size:14.5px}
-.bleed{position:relative;height:100svh;overflow:hidden;background:#000}
+.bleed{position:relative;height:68svh;overflow:hidden;background:#000}
 .bleed img{width:100%;height:100%;object-fit:cover}
-.trip{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;height:100svh;background:#000}
+/* 全面にしない写真：小さく置いて、間を取る */
+.held{padding-block:clamp(54px,8vh,110px) clamp(54px,8vh,110px);display:grid;justify-items:center}
+.held img{width:min(100%,68ch);height:auto;box-shadow:0 30px 70px -34px rgba(0,0,0,.95)}
+.trip{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;height:54svh;background:#000}
 .trip img{width:100%;height:100%;object-fit:cover}
-@media(max-width:760px){.trip{grid-template-columns:1fr;height:auto;gap:4px}.trip img{height:70svh}.bleed{height:70svh}
+@media(max-width:760px){.trip{grid-template-columns:1fr;height:auto;gap:4px}.trip img{height:44svh}.bleed{height:56svh}
   .bed::after{background:linear-gradient(180deg,rgba(0,0,0,.6) 0,rgba(0,0,0,.1) 22%,rgba(0,0,0,.44) 50%,rgba(0,0,0,.84) 73%,rgba(0,0,0,.95) 100%)}}
-.reel{position:relative;min-height:100svh;display:grid;place-items:center;padding:calc(var(--nav) + 8vh) var(--gut) 10vh;background:#000}
+.reel{position:relative;display:grid;place-items:center;padding:clamp(60px,9vh,120px) var(--gut) clamp(60px,9vh,120px);background:#000}
 .reel .box{position:relative;box-sizing:content-box;width:min(1480px,100%,calc((100svh - var(--nav) - 18vh - 52px) * 16 / 9));aspect-ratio:16/9;padding-bottom:52px;overflow:hidden;background:#000}
 .reel .box img,.reel .box video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center top}
 #pv{z-index:1;opacity:0;transition:opacity .55s ease}
@@ -310,9 +318,8 @@ html.js .say.seen,html.js body.nomo .say{opacity:1;transform:none}
     <img src="/img/ex-artist-1200.jpg" srcset="/img/ex-artist-1200.jpg 1200w, /img/ex-artist-2400.jpg 2400w" sizes="(max-width:760px) 100vw, 34vw" alt="卓上に並べた作品を前に話すYusuke Gono" loading="lazy">
   </div>
 
-  <figure class="bleed"><img src="/img/ex-table-2400.jpg" srcset="/img/ex-table-1200.jpg 1200w, /img/ex-table-2400.jpg 2400w" sizes="100vw" alt="長机に並ぶ額装作品" loading="lazy"></figure>
 
-  <figure class="bleed"><img src="/img/ex-engawa-2400.jpg" srcset="/img/ex-engawa-1200.jpg 1200w, /img/ex-engawa-2400.jpg 2400w" sizes="100vw" alt="縁側に置かれた額装作品と、苔むした庭" loading="lazy"></figure>
+  <figure class="held wrap"><img src="/img/ex-engawa-2400.jpg" srcset="/img/ex-engawa-1200.jpg 1200w, /img/ex-engawa-2400.jpg 2400w" sizes="(max-width:760px) 92vw, 68vw" alt="縁側に置かれた額装作品と、苔むした庭" loading="lazy"></figure>
 
 </section>
 
