@@ -113,11 +113,11 @@ html.js .w.seen .in,html.js body.nomo .w .in{opacity:1;transform:none}
 .trip img{width:100%;height:100%;object-fit:cover}
 @media(max-width:760px){.trip{grid-template-columns:1fr;height:auto;gap:4px}.trip img{height:70svh}.bleed{height:70svh}}
 .reel{position:relative;min-height:100svh;display:grid;place-items:center;padding:calc(var(--nav) + 8vh) var(--gut) 10vh;background:#000}
-.reel .box{position:relative;width:min(1480px,100%);aspect-ratio:1920/804;overflow:hidden;background:#000}
-.reel .box img,.reel .box video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.reel .box video{object-fit:cover;z-index:2;display:none}
+.reel .box{position:relative;box-sizing:content-box;width:min(1480px,100%,calc((100svh - var(--nav) - 18vh - 52px) * 16 / 9));aspect-ratio:16/9;padding-bottom:52px;overflow:hidden;background:#000}
+.reel .box img,.reel .box video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center top}
+.reel .box video{object-fit:contain;z-index:2;display:none}
 .reel.on .box video{display:block}
-.play{position:absolute;inset:0;margin:auto;width:clamp(76px,7.5vw,112px);height:clamp(76px,7.5vw,112px);border-radius:50%;border:1px solid rgba(255,255,255,.8);background:rgba(0,0,0,.2);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);cursor:pointer;display:grid;place-items:center;z-index:3;transition:background .25s,border-color .25s,transform .25s}
+.play{position:absolute;inset:0 0 52px;margin:auto;width:clamp(76px,7.5vw,112px);height:clamp(76px,7.5vw,112px);border-radius:50%;border:1px solid rgba(255,255,255,.8);background:rgba(0,0,0,.2);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);cursor:pointer;display:grid;place-items:center;z-index:3;transition:background .25s,border-color .25s,transform .25s}
 .play::before{content:"";border-left:clamp(20px,2vw,28px) solid #fff;border-top:clamp(12px,1.2vw,17px) solid transparent;border-bottom:clamp(12px,1.2vw,17px) solid transparent;margin-left:9%}
 .play:hover{background:#fff;border-color:#fff;transform:scale(1.05)}
 .play:hover::before{border-left-color:#000}
