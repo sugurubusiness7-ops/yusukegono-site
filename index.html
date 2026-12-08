@@ -121,14 +121,23 @@ html.js .w.seen .in,html.js body.nomo .w .in{opacity:1;transform:none}
 .reel{position:relative;min-height:100svh;display:grid;place-items:center;padding:calc(var(--nav) + 8vh) var(--gut) 10vh;background:#000}
 .reel .box{position:relative;box-sizing:content-box;width:min(1480px,100%,calc((100svh - var(--nav) - 18vh - 52px) * 16 / 9));aspect-ratio:16/9;padding-bottom:52px;overflow:hidden;background:#000}
 .reel .box img,.reel .box video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center top}
-.reel .box video{object-fit:contain;z-index:2;display:none}
+#pv{z-index:1;opacity:0;transition:opacity .55s ease}
+.box.pv #pv{opacity:1}
+.reel .box video#film{z-index:2;display:none}
+/* an overlay the size of the 16:9 frame, so marks sit on the picture and not on the control strip */
+.fr{position:absolute;inset:0 0 52px;z-index:3;pointer-events:none;transition:opacity .3s}
+.fr>*{pointer-events:auto}
+.dur{position:absolute;right:12px;bottom:calc(12.8% + 10px);padding:4px 7px;border-radius:4px;
+  background:rgba(0,0,0,.74);font-size:12.5px;line-height:1.15;letter-spacing:.02em;font-variant-numeric:tabular-nums;color:#fff}
+.box.pv .dur{opacity:0;transition:opacity .35s}
 .reel.on .box video{display:block}
-.play{position:absolute;inset:0 0 52px;margin:auto;width:clamp(76px,7.5vw,112px);height:clamp(76px,7.5vw,112px);border-radius:50%;border:1px solid rgba(255,255,255,.8);background:rgba(0,0,0,.2);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);cursor:pointer;display:grid;place-items:center;z-index:3;transition:background .25s,border-color .25s,transform .25s}
+.play{position:absolute;inset:0;margin:auto;width:clamp(76px,7.5vw,112px);height:clamp(76px,7.5vw,112px);border-radius:50%;border:1px solid rgba(255,255,255,.8);background:rgba(0,0,0,.2);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);cursor:pointer;display:grid;place-items:center;z-index:3;transition:background .25s,border-color .25s,transform .25s}
 .play::before{content:"";border-left:clamp(20px,2vw,28px) solid #fff;border-top:clamp(12px,1.2vw,17px) solid transparent;border-bottom:clamp(12px,1.2vw,17px) solid transparent;margin-left:9%}
 .play:hover{background:#fff;border-color:#fff;transform:scale(1.05)}
 .play:hover::before{border-left-color:#000}
-.reel.on .play,.reel.on .box img{opacity:0;pointer-events:none}
-.reel .cap{position:absolute;left:var(--gut);right:var(--gut);bottom:clamp(30px,5vh,56px);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 30px;font-size:13.5px;color:var(--dim)}
+.reel.on .fr,.reel.on .box img,.reel.on #pv{opacity:0;pointer-events:none}
+.reel .cap{position:absolute;left:var(--gut);right:var(--gut);bottom:clamp(30px,5vh,56px);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 30px;
+  font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.36)}
 .reel.on .cap{opacity:0}
 
 /* light chapter */
@@ -144,11 +153,14 @@ html.js .w.seen .in,html.js body.nomo .w .in{opacity:1;transform:none}
 .bio dt{color:#6d675f}
 @media(max-width:920px){.bio{grid-template-columns:1fr}.bio img{max-width:380px;aspect-ratio:4/5}}
 .ct{border-top:1px solid #ddd8d0;padding-top:clamp(40px,6vh,72px)}
-.ct dl{display:grid;grid-template-columns:9em minmax(0,1fr);gap:12px 22px;font-size:16px;max-width:620px}
-.ct dt{color:#6d675f}
-.ct a{border-bottom:1px solid #cfc9c0}
-.ct a:hover{border-color:#161616}
-@media(max-width:620px){.ct dl{grid-template-columns:1fr;gap:3px}.ct dt{margin-top:14px}}
+.mail{display:inline-block;font-size:clamp(20px,2.7vw,37px);letter-spacing:-.025em;line-height:1.15;
+  border-bottom:1px solid #cfc9c0;padding-bottom:5px;transition:border-color .25s}
+.mail:hover{border-color:#161616}
+.meta{display:flex;flex-wrap:wrap;gap:22px clamp(56px,9vw,120px);margin-top:clamp(34px,5vh,58px);padding-top:22px;border-top:1px solid #e7e3dc;font-size:15.5px}
+.meta i{display:block;font-style:normal;margin-bottom:6px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#8a847b}
+.meta b{font-weight:400}
+.meta a{border-bottom:1px solid #cfc9c0;transition:border-color .25s}
+.meta a:hover{border-color:#161616}
 .light footer{border-top:1px solid #ddd8d0;margin-top:clamp(60px,9vh,110px);padding:24px 0 max(32px,env(safe-area-inset-bottom));font-size:12.5px;color:#8a847b;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 
 /* lightbox */
@@ -166,7 +178,7 @@ html.js .w.seen .in,html.js body.nomo .w .in{opacity:1;transform:none}
 @media(max-width:760px){
   .reel{min-height:auto;padding:12vh 0 11vh}
   .reel .box{width:100%}
-  .reel .cap{position:static;padding:14px var(--gut) 0;gap:4px 24px}
+  .reel .cap{position:static;justify-self:stretch;width:100%;flex-direction:column;align-items:flex-start;padding:18px var(--gut) 0;gap:8px}
 }
 </style>
 </head>
@@ -224,15 +236,19 @@ html.js .w.seen .in,html.js body.nomo .w .in{opacity:1;transform:none}
   <figure class="bleed"><img src="img/ex-engawa-2400.jpg" srcset="img/ex-engawa-1200.jpg 1200w, img/ex-engawa-2400.jpg 2400w" sizes="100vw" alt="縁側に置かれた額装作品と、苔むした庭" loading="lazy"></figure>
 
   <div class="reel" id="reel">
-    <div class="box">
-      <img src="img/film-still.jpg" alt="展覧会映像の一場面。障子を開けた黒書院と作品">
+    <div class="box" id="box">
+      <img src="img/film-still.jpg" alt="展覧会映像の一場面。黒書院の畳とイーゼルに掛けた作品">
+      <video id="pv" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
       <video id="film" playsinline controls preload="none"></video>
-      <button class="play" id="go" aria-label="展覧会映像を再生"></button>
+      <div class="fr">
+        <button class="play" id="go" aria-label="展覧会映像を再生（1分45秒）"></button>
+        <span class="dur">1:45</span>
+      </div>
     </div>
-    <div class="cap">
-      <span lang="ja">展覧会映像　1分45秒</span><span lang="en">Exhibition film · 1:45</span>
-      <span lang="ja">撮影・編集　野口 俊</span><span lang="en">Filmed and edited by Suguru Noguchi</span>
-    </div>
+    <p class="cap">
+      <span lang="ja">展覧会映像</span><span lang="en">Exhibition film</span>
+      <span lang="ja">撮影・編集　野口 俊</span><span lang="en">Film by Suguru Noguchi</span>
+    </p>
   </div>
 </section>
 
@@ -290,19 +306,16 @@ html.js .w.seen .in,html.js body.nomo .w .in{opacity:1;transform:none}
   <section class="wrap" id="contact" aria-labelledby="h-ct">
     <div class="ct">
       <h2 id="h-ct"><span lang="ja">連絡先</span><span lang="en">Contact</span></h2>
-      <dl>
-        <dt lang="ja">お問い合わせ</dt><dt lang="en">Enquiries</dt>
-        <dd><a href="mailto:suguru.business7@gmail.com">suguru.business7@gmail.com</a></dd>
-        <dt lang="ja">マネジメント</dt><dt lang="en">Management</dt>
-        <dd><span lang="ja">野口 俊</span><span lang="en">Suguru Noguchi</span></dd>
-        <dt>Instagram</dt>
-        <dd><a href="https://www.instagram.com/gonoyusuke/" target="_blank" rel="noopener">@gonoyusuke</a></dd>
-        <dt lang="ja">サイト</dt><dt lang="en">Web</dt>
-        <dd>yusukegono.com</dd>
-      </dl>
+      <a class="mail" href="mailto:suguru.business7@gmail.com">suguru.business7@gmail.com</a>
+      <div class="meta">
+        <span><i lang="ja">マネジメント</i><i lang="en">Management</i>
+          <b lang="ja">野口 俊</b><b lang="en">Suguru Noguchi</b></span>
+        <span><i>Instagram</i>
+          <b><a href="https://www.instagram.com/gonoyusuke/" target="_blank" rel="noopener">@gonoyusuke</a></b></span>
+      </div>
     </div>
     <footer>
-      <span>© 2026 Yusuke Gono</span>
+      <span>© 2026 Yusuke Gono　yusukegono.com</span>
       <span lang="ja">写真・映像　野口 俊</span><span lang="en">Photography and film: Suguru Noguchi</span>
     </footer>
   </section>
@@ -363,8 +376,18 @@ new IntersectionObserver((es,o)=>{es.forEach(e=>{if(!e.isIntersecting)return;o.d
   v.src=(navigator.connection&&navigator.connection.saveData)?'media/hero-960.mp4':'media/hero-1920.mp4';
   bed.appendChild(v);v.play().catch(()=>{})})},{rootMargin:'400px'}).observe(ex);
 
-$('#go').onclick=()=>{if(!film.src)film.src=innerWidth>=900?'media/film-1080.mp4':'media/film-720.mp4';
+const box=$('#box'),pv=$('#pv');
+$('#go').onclick=()=>{pv.pause();box.classList.remove('pv');
+  if(!film.src)film.src=innerWidth>=900?'media/film-1080.mp4':'media/film-720.mp4';
   reel.classList.add('on');film.play().catch(()=>{})};
+/* a pointer resting on the frame wakes the film, the way a thumbnail does */
+if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  let hold=null;
+  box.addEventListener('pointerenter',()=>{if(reel.classList.contains('on'))return;
+    hold=setTimeout(()=>{if(!pv.src)pv.src='media/preview-960.mp4';
+      pv.play().then(()=>box.classList.add('pv')).catch(()=>{})},380)});
+  box.addEventListener('pointerleave',()=>{clearTimeout(hold);box.classList.remove('pv');pv.pause()});
+}
 film.addEventListener('ended',()=>reel.classList.remove('on'));
 
 /* nav */
