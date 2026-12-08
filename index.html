@@ -43,6 +43,8 @@ body.en [lang=ja],body:not(.en) [lang=en]{display:none!important}
 /* nav */
 .nav{position:fixed;inset:0 0 auto;z-index:30;height:var(--nav);display:flex;align-items:center;gap:26px;padding-inline:var(--gut);color:#fff;mix-blend-mode:difference}
 .nav .me{font-weight:500;font-size:16px;letter-spacing:-.01em;margin-right:auto}
+html.js .nav .me{opacity:0;pointer-events:none;transition:opacity .45s}
+html.js body.past .nav .me{opacity:1;pointer-events:auto}
 .nav ul{display:flex;gap:24px;font-size:14px}
 .nav ul a{opacity:.6;transition:opacity .25s}
 .nav ul a:hover,.nav ul a.on{opacity:1}
@@ -60,7 +62,7 @@ body.en [lang=ja],body:not(.en) [lang=en]{display:none!important}
 /* opening */
 .open{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-block:calc(var(--nav) + 3vh) 5vh}
 .open .row{display:grid;grid-template-columns:minmax(200px,21%) minmax(0,1fr);gap:clamp(30px,3.6vw,62px);align-items:end}
-.open h1{font-size:clamp(36px,4.7vw,78px);font-weight:400;letter-spacing:-.035em;line-height:.95}
+.open h1{align-self:start;font-size:clamp(36px,4.7vw,78px);font-weight:400;letter-spacing:-.035em;line-height:.95}
 .open .in{width:fit-content;max-width:100%;margin:0 auto}
 .open .in img{max-height:76svh;width:auto;max-width:100%;object-fit:contain;box-shadow:0 0 110px 18px rgba(var(--c),.26),0 40px 90px -34px rgba(0,0,0,.9)}
 .open button{all:unset;cursor:zoom-in;display:block;max-width:100%}
@@ -68,7 +70,7 @@ body.en [lang=ja],body:not(.en) [lang=en]{display:none!important}
 .open h2{font-size:clamp(17px,1.75vw,26px);font-weight:400;line-height:1.38;letter-spacing:-.01em;max-width:24em}
 .open .alt{display:block;font-size:clamp(12px,.95vw,14px);color:var(--dim);line-height:1.5;margin-top:6px}
 .open .yr{font-size:clamp(12.5px,1vw,14px);font-variant-numeric:tabular-nums;color:var(--dim);white-space:nowrap}
-@media(max-width:900px){.open .row{grid-template-columns:1fr;gap:clamp(18px,3vh,30px)}}
+@media(max-width:900px){.open{min-height:auto;justify-content:flex-start;padding-block:calc(var(--nav) + 6vh) clamp(44px,8vh,78px)}.open .row{grid-template-columns:1fr;gap:clamp(18px,3vh,30px)}}
 @media(max-width:760px){.open .in img{max-height:48svh}.open .label{flex-direction:column;align-items:flex-start;gap:6px}}
 @keyframes slide{0%{transform:scaleX(0);transform-origin:left}45%{transform:scaleX(1);transform-origin:left}55%{transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
 
@@ -363,7 +365,8 @@ film.addEventListener('ended',()=>reel.classList.remove('on'));
 const links=$$('.nav ul a'),secs=links.map(a=>document.querySelector(a.getAttribute('href')));
 const tick=()=>{let cur=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<innerHeight*.4)cur=i});
   links.forEach((a,i)=>a.classList.toggle('on',i===cur))};
-addEventListener('scroll',tick,{passive:true});tick();
+const past=()=>document.body.classList.toggle('past',scrollY>innerHeight*.55);
+addEventListener('scroll',()=>{tick();past()},{passive:true});tick();past();
 
 /* language */
 const bJa=$('#bJa'),bEn=$('#bEn');
