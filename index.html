@@ -71,8 +71,7 @@ html.js body.past .nav .me{opacity:1;pointer-events:auto}
 .open button{all:unset;cursor:zoom-in;display:block;max-width:100%}
 .open .label{display:flex;align-items:flex-end;justify-content:space-between;gap:18px 40px;margin-top:clamp(14px,2vh,24px);padding-top:14px;border-top:1px solid var(--line)}
 .open h2{font-size:clamp(17px,1.75vw,26px);font-weight:400;line-height:1.38;letter-spacing:-.01em;max-width:24em}
-.open .alt{display:block;font-size:clamp(12px,.95vw,14px);color:var(--dim);line-height:1.5;margin-top:6px}
-.open .yr{font-size:clamp(12.5px,1vw,14px);font-variant-numeric:tabular-nums;color:var(--dim);white-space:nowrap}
+.open .yr{font-size:clamp(12.5px,1vw,14px);font-variant-numeric:tabular-nums;white-space:nowrap}
 @media(max-width:900px){.open{min-height:auto;justify-content:flex-start;padding-block:calc(var(--nav) + 6vh) clamp(44px,8vh,78px)}.open .row{grid-template-columns:1fr;gap:clamp(18px,3vh,30px)}}
 @media(max-width:760px){.open .in img{max-height:48svh}.open .label{flex-direction:column;align-items:flex-start;gap:6px}}
 @keyframes slide{0%{transform:scaleX(0);transform-origin:left}45%{transform:scaleX(1);transform-origin:left}55%{transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
@@ -84,8 +83,7 @@ html.js body.past .nav .me{opacity:1;pointer-events:auto}
 .w button{all:unset;cursor:zoom-in;display:block;max-width:100%}
 .w .label{display:flex;align-items:flex-end;justify-content:space-between;gap:20px 40px;margin-top:clamp(18px,2.4vh,30px);padding-top:15px;border-top:1px solid var(--line)}
 .w h2{font-size:clamp(18px,2.05vw,31px);font-weight:400;line-height:1.38;letter-spacing:-.01em;max-width:24em}
-.w .alt{display:block;font-size:clamp(12.5px,1.05vw,15px);color:var(--dim);line-height:1.5;margin-top:7px;letter-spacing:0}
-.w .yr{font-size:clamp(13px,1.1vw,15px);font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--dim)}
+.w .yr{font-size:clamp(13px,1.1vw,15px);font-variant-numeric:tabular-nums;white-space:nowrap}
 @media(max-width:760px){.w{min-height:auto;padding-block:13vh 11vh}.w img{max-height:58svh}.w .label{flex-direction:column;align-items:flex-start;gap:7px}
   /* a small picture needs a tighter, stronger pool of light to read as lit */
   .lit::before{width:min(138%,760px);aspect-ratio:1.22;top:38%;
@@ -102,7 +100,7 @@ html.js .w.seen .in,html.js body.nomo .w .in{opacity:1;transform:none}
 .cl button{all:unset;cursor:zoom-in;display:block;width:100%}
 .cl img{width:100%;height:auto;display:block;box-shadow:0 0 52px 8px rgba(var(--c),.24),0 18px 42px -20px rgba(0,0,0,.88)}
 .cl h3{margin-top:14px;font-size:clamp(12.5px,.95vw,14px);font-weight:400;line-height:1.55}
-.cl .yr{margin-top:4px;font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
+.cl .yr{margin-top:4px;font-size:12px;font-variant-numeric:tabular-nums}
 @media(max-width:900px){.c3,.c4{grid-template-columns:1fr;gap:clamp(30px,5vh,48px)}
   .cl h3{font-size:14px}}
 html.js .cluster{opacity:0;transform:translateY(22px);transition:opacity 1s cubic-bezier(.2,.7,.25,1),transform 1s cubic-bezier(.2,.7,.25,1)}
@@ -112,22 +110,24 @@ html.js .cluster.seen,html.js body.nomo .cluster{opacity:1;transform:none}
 .lives{padding-block:0 clamp(70px,11vh,150px)}
 .lives>.wh{padding-bottom:clamp(26px,4vh,52px)}
 .lv-h{align-items:baseline}
-.lv-h p{font-size:clamp(14px,1.15vw,16.5px);color:var(--dim);letter-spacing:-.005em;max-width:30em;text-align:right}
+.lv-h p{font-size:clamp(14px,1.15vw,16.5px);letter-spacing:-.005em;max-width:30em;text-align:right}
 @media(max-width:760px){.lv-h{flex-direction:column;gap:12px}.lv-h p{text-align:left}}
 .essay{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(26px,3.2vw,56px) clamp(24px,3vw,52px);align-items:end}
 .essay figure:nth-of-type(1){grid-column:1/6}
 .essay figure:nth-of-type(2){grid-column:7/13}
 .lives img{width:100%;height:auto;display:block;box-shadow:0 30px 70px -34px rgba(0,0,0,.95)}
-.lives figcaption{margin-top:11px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.34)}
-.lives figcaption:empty{display:none}
 .sp-head{display:flex;padding-block:clamp(54px,9vh,112px) clamp(20px,3vh,34px)}
 .sp-head p{display:flex;align-items:baseline;gap:14px;font-size:clamp(15px,1.3vw,18px);letter-spacing:-.01em}
-.sp-head i{font-style:normal;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.34)}
+.sp-head i{font-style:normal;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase}
 .trio{display:grid;grid-template-columns:repeat(12,1fr)}
 .trio figure{grid-column:3/12}
+.sub{padding-block:clamp(46px,7vh,92px) clamp(14px,2vh,22px);font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+.noshi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.5vw,24px)}
+.noshi img{box-shadow:0 22px 54px -28px rgba(0,0,0,.95)}
 @media(max-width:900px){
   .essay{grid-template-columns:1fr;gap:clamp(30px,5vh,52px)}
   .trio figure{grid-column:1/-1}
+  .noshi{grid-template-columns:1fr;gap:16px}
   .essay figure:nth-of-type(1),.essay figure:nth-of-type(2){grid-column:1/-1;margin-top:0}
 }
 html.js .lives figure{opacity:0;transform:translateY(22px);transition:opacity 1s cubic-bezier(.2,.7,.25,1),transform 1s cubic-bezier(.2,.7,.25,1)}
@@ -147,11 +147,11 @@ html.js .say.seen,html.js body.nomo .say{opacity:1;transform:none}
 /* chapter rule */
 .wh{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding-block:clamp(74px,12vh,150px) 0}
 .wh h2{font-size:clamp(21px,2vw,30px);font-weight:400;letter-spacing:-.01em}
-.wh p{font-size:14px;color:var(--dim);font-variant-numeric:tabular-nums}
-.more{padding-block:clamp(20px,4vh,54px) clamp(40px,7vh,90px);font-size:14.5px;color:var(--dim)}
+.wh p{font-size:14px;font-variant-numeric:tabular-nums}
+.more{padding-block:clamp(20px,4vh,54px) clamp(40px,7vh,90px);font-size:14.5px}
 .more a{color:var(--on);border-bottom:1px solid var(--line)}
 .more a:hover{border-color:var(--on)}
-.era{display:flex;align-items:center;gap:20px;padding-block:clamp(36px,7vh,84px) 0;font-size:13px;letter-spacing:.18em;color:var(--dim);font-variant-numeric:tabular-nums}
+.era{display:flex;align-items:center;gap:20px;padding-block:clamp(36px,7vh,84px) 0;font-size:13px;letter-spacing:.18em;font-variant-numeric:tabular-nums}
 .era::after{content:"";flex:1;height:1px;background:var(--line)}
 
 /* exhibition — the chapter that carries the achievement */
@@ -161,10 +161,9 @@ html.js .say.seen,html.js body.nomo .say{opacity:1;transform:none}
 .bed picture{display:contents}
 .bed::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0,rgba(0,0,0,.08) 26%,rgba(0,0,0,.25) 52%,rgba(0,0,0,.92) 100%)}
 .exh-open .in{position:relative;z-index:2;width:100%;padding-bottom:clamp(46px,8vh,96px);padding-top:calc(var(--nav) + 22vh)}
-.kick{font-size:13px;letter-spacing:.2em;color:var(--dim);margin-bottom:clamp(14px,2vh,22px);font-variant-numeric:tabular-nums}
+.kick{font-size:13px;letter-spacing:.2em;margin-bottom:clamp(14px,2vh,22px);font-variant-numeric:tabular-nums}
 .exh h2{font-size:clamp(36px,6.4vw,94px);font-weight:400;letter-spacing:-.032em;line-height:1}
-.exh .alt{color:var(--dim);font-size:clamp(13px,1.2vw,16px);margin-top:12px}
-.exh .foot{display:flex;flex-wrap:wrap;gap:10px 44px;margin-top:clamp(26px,4vh,48px);padding-top:20px;border-top:1px solid var(--line);font-size:14.5px;color:var(--dim)}
+.exh .foot{display:flex;flex-wrap:wrap;gap:10px 44px;margin-top:clamp(26px,4vh,48px);padding-top:20px;border-top:1px solid var(--line);font-size:14.5px}
 .bleed{position:relative;height:100svh;overflow:hidden;background:#000}
 .bleed img{width:100%;height:100%;object-fit:cover}
 .trip{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;height:100svh;background:#000}
@@ -190,7 +189,7 @@ html.js .say.seen,html.js body.nomo .say{opacity:1;transform:none}
 .play:hover::before{border-left-color:#000}
 .reel.on .fr,.reel.on .box img,.reel.on #pv{opacity:0;pointer-events:none}
 .reel .cap{position:absolute;left:var(--gut);right:var(--gut);bottom:clamp(30px,5vh,56px);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 30px;
-  font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.36)}
+  font-size:11px;letter-spacing:.2em;text-transform:uppercase}
 .reel.on .cap{opacity:0}
 
 /* light chapter */
@@ -203,31 +202,31 @@ html.js .say.seen,html.js body.nomo .say{opacity:1;transform:none}
 .bio p+p{margin-top:1.15em}
 .bio img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 35%}
 .bio dl{display:grid;grid-template-columns:7em minmax(0,1fr);gap:9px 22px;margin-top:34px;padding-top:24px;border-top:1px solid #ddd8d0;font-size:14.5px}
-.bio dt{color:#6d675f}
+.bio dt{color:#3f3a34}
 @media(max-width:920px){.bio{grid-template-columns:1fr}.bio img{max-width:380px;aspect-ratio:4/5}}
 .ct{border-top:1px solid #ddd8d0;padding-top:clamp(36px,5vh,62px)}
 .mail{display:inline-block;font-size:clamp(17px,1.85vw,25px);letter-spacing:-.015em;line-height:1.25;
   border-bottom:1px solid #cfc9c0;padding-bottom:4px;transition:border-color .25s}
 .mail:hover{border-color:#161616}
 .meta{display:flex;flex-wrap:wrap;gap:20px clamp(48px,7vw,96px);margin-top:clamp(26px,4vh,44px);padding-top:20px;border-top:1px solid #e7e3dc;font-size:14.5px}
-.meta i{display:block;font-style:normal;margin-bottom:6px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#8a847b}
+.meta i{display:block;font-style:normal;margin-bottom:6px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#3f3a34}
 .meta b{font-weight:400}
 .meta a{border-bottom:1px solid #cfc9c0;transition:border-color .25s}
 .meta a:hover{border-color:#161616}
 .share{all:unset;cursor:pointer;border-bottom:1px solid #cfc9c0;transition:border-color .25s}
 .share:hover{border-color:#161616}
 .share:focus-visible{outline:1px solid currentColor;outline-offset:4px}
-.light footer{border-top:1px solid #ddd8d0;margin-top:clamp(60px,9vh,110px);padding:24px 0 max(32px,env(safe-area-inset-bottom));font-size:12.5px;color:#8a847b;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+.light footer{border-top:1px solid #ddd8d0;margin-top:clamp(60px,9vh,110px);padding:24px 0 max(32px,env(safe-area-inset-bottom));font-size:12.5px;color:#3f3a34;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 
 /* lightbox */
 .lb{position:fixed;inset:0;z-index:60;background:rgba(6,6,8,.97);display:none;padding:clamp(54px,7vh,80px) clamp(20px,5vw,80px) clamp(62px,9vh,92px)}
 .lb.on{display:grid;place-items:center}
 .lb figure{display:grid;gap:16px;justify-items:center;max-height:100%}
 .lb img{max-width:100%;max-height:calc(100svh - 200px);width:auto;object-fit:contain}
-.lb figcaption{text-align:center;font-size:13.5px;color:var(--dim)}
-.lb .x{position:absolute;top:16px;right:clamp(20px,5vw,80px);all:unset;cursor:pointer;font-size:13px;color:var(--dim)}
+.lb figcaption{text-align:center;font-size:13.5px}
+.lb .x{position:absolute;top:16px;right:clamp(20px,5vw,80px);all:unset;cursor:pointer;font-size:13px}
 .lb .x:hover{color:#fff}
-.lb .ar{all:unset;cursor:pointer;position:absolute;top:50%;translate:0 -50%;width:46px;height:46px;display:grid;place-items:center;color:var(--dim);font-size:19px}
+.lb .ar{all:unset;cursor:pointer;position:absolute;top:50%;translate:0 -50%;width:46px;height:46px;display:grid;place-items:center;font-size:19px}
 .lb .ar:hover{color:#fff}
 .lb .p{left:max(8px,2vw)}.lb .n{right:max(8px,2vw)}
 @media(max-width:640px){.lb .ar{top:auto;bottom:12px;translate:0}.lb .p{left:28%}.lb .n{right:28%}}
@@ -258,7 +257,7 @@ html.js .say.seen,html.js body.nomo .say{opacity:1;transform:none}
   <div class="in">
     <button data-w="0" aria-label="向こう側の世界と、ここで待ち合わせる"><img src="/img/art/meeting-1200.jpg?v=2" srcset="/img/art/meeting-1200.jpg?v=2 1200w, /img/art/meeting-2400.jpg?v=2 2400w" sizes="(max-width:900px) 92vw, 1100px" alt="向こう側の世界と、ここで待ち合わせる" fetchpriority="high"></button>
     <div class="label">
-      <h2><span lang="ja">向こう側の世界と、ここで待ち合わせる</span><span lang="en">Meeting the World Beyond, Right Here</span><span class="alt" lang="ja">Meeting the World Beyond, Right Here</span></h2>
+      <h2><span lang="ja">向こう側の世界と、ここで待ち合わせる</span><span lang="en">Meeting the World Beyond, Right Here</span></h2>
       <p class="yr">2026</p>
     </div>
   </div>
@@ -268,7 +267,7 @@ html.js .say.seen,html.js body.nomo .say{opacity:1;transform:none}
 <main>
 
 <section class="say" aria-labelledby="h-say">
-  <figure class="wrap"><picture><source media="(min-width:761px)" srcset="/img/layer-1200.jpg 1200w, /img/layer-1452.jpg 1452w" sizes="1480px"><img src="/img/layer-sp-900.jpg" sizes="92vw" alt="透けた色が重なり、交わったところに別の色が生まれている作品の細部" loading="lazy" width="900" height="818"></picture></figure>
+  <figure class="wrap"><picture><source media="(min-width:761px)" srcset="/img/layer-1500.jpg 1500w, /img/layer-2800.jpg 2800w" sizes="1480px"><img src="/img/layer-sp-900.jpg" srcset="/img/layer-sp-900.jpg 900w, /img/layer-sp-1600.jpg 1600w" sizes="92vw" alt="透けた色が重なり、交わったところに別の色が生まれている作品の細部" loading="lazy" width="900" height="636"></picture></figure>
   <div class="wrap"><p id="h-say">
     <span lang="ja">重なった色は、ひとつずつでは生まれない新しい色をつくる。<br>人と人の関係も同じだと考えている。</span>
     <span lang="en">Layered colours make a colour that neither could make alone.<br>He thinks people are no different.</span>
@@ -281,7 +280,6 @@ html.js .say.seen,html.js body.nomo .say{opacity:1;transform:none}
     <div class="in wrap">
       <p class="kick"><span lang="ja">個展　2026</span><span lang="en">Solo exhibition · 2026</span></p>
       <h2 id="h-ex"><span lang="ja">世界は繋がってゆく</span><span lang="en">The World Keeps Coming Together</span></h2>
-      <p class="alt" lang="ja">The World Keeps Coming Together</p>
       <div class="foot">
         <span lang="ja">世界遺産 仁和寺　御殿「黒書院」　京都</span><span lang="en">Kuroshoin, Ninna-ji (UNESCO World Heritage), Kyoto</span>
         <span lang="ja">2026.11.21 — 12.06　16日間</span><span lang="en">21 Nov – 6 Dec 2026 · 16 days</span>
@@ -321,12 +319,11 @@ html.js .say.seen,html.js body.nomo .say{opacity:1;transform:none}
 
 <div class="wrap wh" id="works">
   <h2><span lang="ja">主な作品</span><span lang="en">Selected works</span></h2>
-  <p>2018 — 2026</p>
 </div>
 <div id="idx">
-<section class="w lit wrap" style="--c:247,219,30"><div class="in"><button data-w="6" aria-label="仁和寺から、愛を携えて未来へ歩いてゆく"><img src="/img/art/ninna-love-1200.jpg?v=2" srcset="/img/art/ninna-love-1200.jpg?v=2 1200w, /img/art/ninna-love-2400.jpg?v=2 2400w" sizes="(max-width:900px) 92vw, 1200px" alt="仁和寺から、愛を携えて未来へ歩いてゆく" loading="lazy" width="1200" height="848"></button><div class="label"><h2><span lang="ja">仁和寺から、愛を携えて未来へ歩いてゆく</span><span lang="en">Walking Toward the Future from Ninna-ji, Carrying Love</span><span class="alt" lang="ja">Walking Toward the Future from Ninna-ji, Carrying Love</span></h2><p class="yr">2026</p></div></div></section>
-<section class="w lit wrap" style="--c:247,157,30"><div class="in"><button data-w="2" aria-label="まだ出会っていない誰かとも、同じ未来をつくっている"><img src="/img/art/yet-to-meet-1200.jpg?v=2" srcset="/img/art/yet-to-meet-1200.jpg?v=2 1200w, /img/art/yet-to-meet-2400.jpg?v=2 2400w" sizes="(max-width:900px) 92vw, 1200px" alt="まだ出会っていない誰かとも、同じ未来をつくっている" loading="lazy" width="1200" height="849"></button><div class="label"><h2><span lang="ja">まだ出会っていない誰かとも、同じ未来をつくっている</span><span lang="en">We Are Creating the Same Future with Those We Have Yet to Meet</span><span class="alt" lang="ja">We Are Creating the Same Future with Those We Have Yet to Meet</span></h2><p class="yr">2026</p></div></div></section>
-<section class="w lit wrap" style="--c:30,247,228"><div class="in"><button data-w="1" aria-label="はじまりには自然があり、今も私たちはともに芽吹いている"><img src="/img/art/nature-1200.jpg?v=2" srcset="/img/art/nature-1200.jpg?v=2 1200w, /img/art/nature-2400.jpg?v=2 2400w" sizes="(max-width:900px) 92vw, 1200px" alt="はじまりには自然があり、今も私たちはともに芽吹いている" loading="lazy" width="1200" height="848"></button><div class="label"><h2><span lang="ja">はじまりには自然があり、今も私たちはともに芽吹いている</span><span lang="en">In the Beginning Was Nature, and Together We Still Bloom</span><span class="alt" lang="ja">In the Beginning Was Nature, and Together We Still Bloom</span></h2><p class="yr">2026</p></div></div></section>
+<section class="w lit wrap" style="--c:247,219,30"><div class="in"><button data-w="6" aria-label="仁和寺から、愛を携えて未来へ歩いてゆく"><img src="/img/art/ninna-love-1200.jpg?v=2" srcset="/img/art/ninna-love-1200.jpg?v=2 1200w, /img/art/ninna-love-2400.jpg?v=2 2400w" sizes="(max-width:900px) 92vw, 1200px" alt="仁和寺から、愛を携えて未来へ歩いてゆく" loading="lazy" width="1200" height="848"></button><div class="label"><h2><span lang="ja">仁和寺から、愛を携えて未来へ歩いてゆく</span><span lang="en">Walking Toward the Future from Ninna-ji, Carrying Love</span></h2><p class="yr">2026</p></div></div></section>
+<section class="w lit wrap" style="--c:247,157,30"><div class="in"><button data-w="2" aria-label="まだ出会っていない誰かとも、同じ未来をつくっている"><img src="/img/art/yet-to-meet-1200.jpg?v=2" srcset="/img/art/yet-to-meet-1200.jpg?v=2 1200w, /img/art/yet-to-meet-2400.jpg?v=2 2400w" sizes="(max-width:900px) 92vw, 1200px" alt="まだ出会っていない誰かとも、同じ未来をつくっている" loading="lazy" width="1200" height="849"></button><div class="label"><h2><span lang="ja">まだ出会っていない誰かとも、同じ未来をつくっている</span><span lang="en">We Are Creating the Same Future with Those We Have Yet to Meet</span></h2><p class="yr">2026</p></div></div></section>
+<section class="w lit wrap" style="--c:30,247,228"><div class="in"><button data-w="1" aria-label="はじまりには自然があり、今も私たちはともに芽吹いている"><img src="/img/art/nature-1200.jpg?v=2" srcset="/img/art/nature-1200.jpg?v=2 1200w, /img/art/nature-2400.jpg?v=2 2400w" sizes="(max-width:900px) 92vw, 1200px" alt="はじまりには自然があり、今も私たちはともに芽吹いている" loading="lazy" width="1200" height="848"></button><div class="label"><h2><span lang="ja">はじまりには自然があり、今も私たちはともに芽吹いている</span><span lang="en">In the Beginning Was Nature, and Together We Still Bloom</span></h2><p class="yr">2026</p></div></div></section>
 <div class="cluster c3 wrap"><div class="cl lit" style="--c:247,169,43"><button data-w="3" aria-label="愛は形を変えながら、世界じゅうに広がってゆく"><img src="/img/art/love-shape-1200.jpg?v=2" srcset="/img/art/love-shape-1200.jpg?v=2 1200w, /img/art/love-shape-2400.jpg?v=2 2400w" sizes="(max-width:900px) 92vw, 33vw" alt="愛は形を変えながら、世界じゅうに広がってゆく" loading="lazy" width="1200" height="849"></button><h3><span lang="ja">愛は形を変えながら、世界じゅうに広がってゆく</span><span lang="en">Love Changes Shape as It Spreads Across the World</span></h3><p class="yr">2026</p></div><div class="cl lit" style="--c:247,228,30"><button data-w="4" aria-label="アクエンアテンのまなざし、時を越えて"><img src="/img/art/akhenaten-1200.jpg?v=2" srcset="/img/art/akhenaten-1200.jpg?v=2 1200w, /img/art/akhenaten-2400.jpg?v=2 2400w" sizes="(max-width:900px) 92vw, 33vw" alt="アクエンアテンのまなざし、時を越えて" loading="lazy" width="1200" height="848"></button><h3><span lang="ja">アクエンアテンのまなざし、時を越えて</span><span lang="en">Akhenaten’s Gaze Across Time</span></h3><p class="yr">2026</p></div><div class="cl lit" style="--c:247,127,30"><button data-w="5" aria-label="芸術は長く、人生は短し"><img src="/img/art/ars-longa-1200.jpg?v=2" srcset="/img/art/ars-longa-1200.jpg?v=2 1200w, /img/art/ars-longa-2400.jpg?v=2 2400w" sizes="(max-width:900px) 92vw, 33vw" alt="芸術は長く、人生は短し" loading="lazy" width="1200" height="943"></button><h3><span lang="ja">芸術は長く、人生は短し</span><span lang="en">Ars Longa, Vita Brevis</span></h3><p class="yr">2026</p></div></div>
 <p class="era wrap">2018 — 2019　<span lang="ja">初期作</span><span lang="en">Earlier work</span></p>
 <div class="cluster c4 wrap"><div class="cl lit" style="--c:126,133,145"><button data-w="7" aria-label="私たちが見ている世界は、ほんの一部なのかもしれない"><img src="/img/art/moon-1200.jpg?v=2" srcset="/img/art/moon-1200.jpg?v=2 1200w, /img/art/moon-2400.jpg?v=2 2400w" sizes="(max-width:900px) 92vw, 25vw" alt="私たちが見ている世界は、ほんの一部なのかもしれない" loading="lazy" width="1200" height="675"></button><h3><span lang="ja">私たちが見ている世界は、ほんの一部なのかもしれない</span><span lang="en">Perhaps What We See Is Only a Small Part of the World</span></h3><p class="yr">2019</p></div><div class="cl lit" style="--c:40,60,247"><button data-w="8" aria-label="青い惑星は、見えない文明の記憶を抱きながら世界へひらいてゆく"><img src="/img/art/blue-planet-1200.jpg?v=2" srcset="/img/art/blue-planet-1200.jpg?v=2 1200w, /img/art/blue-planet-2400.jpg?v=2 2400w" sizes="(max-width:900px) 92vw, 25vw" alt="青い惑星は、見えない文明の記憶を抱きながら世界へひらいてゆく" loading="lazy" width="1200" height="848"></button><h3><span lang="ja">青い惑星は、見えない文明の記憶を抱きながら世界へひらいてゆく</span><span lang="en">The Blue Planet Opens to the World While Carrying the Memory of an Unseen Civilization</span></h3><p class="yr">2019</p></div><div class="cl lit" style="--c:247,99,106"><button data-w="9" aria-label="それぞれの道を歩いてきたものたちが、ひとつの景色をつくっている"><img src="/img/art/fuji-1200.jpg?v=2" srcset="/img/art/fuji-1200.jpg?v=2 1200w, /img/art/fuji-2400.jpg?v=2 2400w" sizes="(max-width:900px) 92vw, 25vw" alt="それぞれの道を歩いてきたものたちが、ひとつの景色をつくっている" loading="lazy" width="1200" height="899"></button><h3><span lang="ja">それぞれの道を歩いてきたものたちが、ひとつの景色をつくっている</span><span lang="en">A World Appears When Countless Paths Begin to Cross</span></h3><p class="yr">2019</p></div><div class="cl lit" style="--c:176,247,47"><button data-w="10" aria-label="小さな生命たちは、集まりながらひとつの景色をつくってゆく"><img src="/img/art/small-lives-1200.jpg?v=2" srcset="/img/art/small-lives-1200.jpg?v=2 1200w, /img/art/small-lives-2400.jpg?v=2 2400w" sizes="(max-width:900px) 92vw, 25vw" alt="小さな生命たちは、集まりながらひとつの景色をつくってゆく" loading="lazy" width="1200" height="800"></button><h3><span lang="ja">小さな生命たちは、集まりながらひとつの景色をつくってゆく</span><span lang="en">Small Lives Gather and Begin to Form a Single Landscape</span></h3><p class="yr">2018</p></div></div>
@@ -338,10 +335,12 @@ html.js .say.seen,html.js body.nomo .say{opacity:1;transform:none}
   <div class="wrap essay">
 <figure><img src="/img/live/live-wall-900.jpg" srcset="/img/live/live-wall-900.jpg 900w" sizes="(max-width:900px) 92vw, 40vw" alt="照明の下に掛けられた額装作品" loading="lazy" width="900" height="1125"></figure><figure><img src="/img/live/live-table-1700.jpg" srcset="/img/live/live-table-900.jpg 900w, /img/live/live-table-1700.jpg 1700w" sizes="(max-width:900px) 92vw, 48vw" alt="食卓の脇に置かれた額装作品" loading="lazy" width="1700" height="1133"></figure>
   </div>
-  <div class="wrap sp-head"><p><span lang="ja">空間への展開</span><span lang="en">In spaces</span><i lang="ja">イメージ</i><i lang="en">Simulation</i></p></div>
+  <div class="wrap sp-head"><p><span lang="ja">展開</span><span lang="en">Applications</span><i lang="ja">イメージ</i><i lang="en">Simulation</i></p></div>
   <div class="wrap trio">
 <figure><img src="/img/live/space-cafe-900.jpg" srcset="/img/live/space-cafe-900.jpg 900w" sizes="(max-width:900px) 92vw, 70vw" alt="店舗空間に掛けた作品のイメージ" loading="lazy" width="900" height="600"></figure>
   </div>
+  <p class="wrap sub"><span lang="ja">掛け紙</span><span lang="en">Gift wrapping</span></p>
+  <div class="wrap noshi"><figure><img src="/img/live/noshi-orei-700.jpg" srcset="/img/live/noshi-orei-700.jpg 700w, /img/live/noshi-orei-1400.jpg 1400w" sizes="(max-width:760px) 92vw, 30vw" alt="作品を用いた掛け紙のイメージ　御礼" loading="lazy" width="1400" height="1050"></figure><figure><img src="/img/live/noshi-uchiiwai-700.jpg" srcset="/img/live/noshi-uchiiwai-700.jpg 700w, /img/live/noshi-uchiiwai-1400.jpg 1400w" sizes="(max-width:760px) 92vw, 30vw" alt="作品を用いた掛け紙のイメージ　内祝" loading="lazy" width="1400" height="1050"></figure><figure><img src="/img/live/noshi-kotobuki-700.jpg" srcset="/img/live/noshi-kotobuki-700.jpg 700w, /img/live/noshi-kotobuki-1400.jpg 1400w" sizes="(max-width:760px) 92vw, 30vw" alt="作品を用いた掛け紙のイメージ　寿" loading="lazy" width="1400" height="1050"></figure></div>
 </section>
 
 </main>
