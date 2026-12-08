@@ -110,6 +110,9 @@ html.js .cluster.seen,html.js body.nomo .cluster{opacity:1;transform:none}
 /* 作品のある場所：手のひらから空間まで、同じ絵が破綻せずに広がる */
 .lives{padding-block:0 clamp(70px,11vh,150px)}
 .lives>.wh{padding-bottom:clamp(26px,4vh,52px)}
+.lv-h{align-items:baseline}
+.lv-h p{font-size:clamp(14px,1.15vw,16.5px);color:var(--dim);letter-spacing:-.005em;max-width:30em;text-align:right}
+@media(max-width:760px){.lv-h{flex-direction:column;gap:12px}.lv-h p{text-align:left}}
 .essay{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(26px,3.2vw,56px) clamp(24px,3vw,52px);align-items:end}
 .essay figure:nth-of-type(1){grid-column:1/7}
 .essay figure:nth-of-type(2){grid-column:8/13}
@@ -307,13 +310,13 @@ html.js .lives figure.seen,html.js body.nomo .lives figure{opacity:1;transform:n
 <p class="more wrap"><span lang="ja">ほかの作品は Instagram で　</span><span lang="en">More work on Instagram　</span><a href="https://www.instagram.com/gonoyusuke/" target="_blank" rel="noopener">@gonoyusuke</a></p>
 
 <section class="lives" id="lives" aria-labelledby="h-lv">
-  <div class="wrap wh"><h2 id="h-lv"><span lang="ja">作品のある場所</span><span lang="en">Where the work lives</span></h2></div>
+  <div class="wrap wh lv-h"><h2 id="h-lv"><span lang="ja">作品のある場所</span><span lang="en">Where the work lives</span></h2><p><span lang="ja">手のひらの画面から、誰かの家の壁へ。</span><span lang="en">From a screen in the hand to a wall in someone’s home.</span></p></div>
   <div class="wrap essay">
-<figure><img src="img/live/live-city-900.jpg" srcset="img/live/live-city-900.jpg 900w" sizes="(max-width:900px) 92vw, 42vw" alt="渋谷の夜、タブレットに描かれた作品" loading="lazy" width="900" height="1125"><figcaption><span lang="ja">制作　東京</span><span lang="en">At work, Tokyo</span></figcaption></figure><figure><img src="img/live/live-wall-900.jpg" srcset="img/live/live-wall-900.jpg 900w" sizes="(max-width:900px) 92vw, 38vw" alt="照明の下に掛けられた額装作品" loading="lazy" width="900" height="1125"><figcaption><span lang="ja">個人蔵</span><span lang="en">Private collection</span></figcaption></figure><figure><img src="img/live/live-table-1700.jpg" srcset="img/live/live-table-900.jpg 900w, img/live/live-table-1700.jpg 1700w" sizes="(max-width:900px) 92vw, 72vw" alt="食卓の脇に置かれた額装作品" loading="lazy" width="1700" height="1133"><figcaption><span lang="ja">個人蔵</span><span lang="en">Private collection</span></figcaption></figure>
+<figure><img src="img/live/live-city-900.jpg" srcset="img/live/live-city-900.jpg 900w" sizes="(max-width:900px) 92vw, 42vw" alt="渋谷の夜、タブレットに描かれた作品" loading="lazy" width="900" height="1125"></figure><figure><img src="img/live/live-wall-900.jpg" srcset="img/live/live-wall-900.jpg 900w" sizes="(max-width:900px) 92vw, 38vw" alt="照明の下に掛けられた額装作品" loading="lazy" width="900" height="1125"></figure><figure><img src="img/live/live-table-1700.jpg" srcset="img/live/live-table-900.jpg 900w, img/live/live-table-1700.jpg 1700w" sizes="(max-width:900px) 92vw, 72vw" alt="食卓の脇に置かれた額装作品" loading="lazy" width="1700" height="1133"></figure>
   </div>
   <div class="wrap sp-head"><p><span lang="ja">空間への展開</span><span lang="en">In space</span><i lang="ja">イメージ</i><i lang="en">Simulation</i></p></div>
   <div class="wrap trio">
-<figure><img src="img/live/space-home-900.jpg" srcset="img/live/space-home-900.jpg 900w" sizes="(max-width:900px) 92vw, 30vw" alt="住空間に掛けた作品のイメージ" loading="lazy" width="900" height="600"><figcaption></figcaption></figure><figure><img src="img/live/space-cafe-900.jpg" srcset="img/live/space-cafe-900.jpg 900w" sizes="(max-width:900px) 92vw, 30vw" alt="店舗空間に掛けた作品のイメージ" loading="lazy" width="900" height="600"><figcaption></figcaption></figure><figure><img src="img/live/space-office-900.jpg" srcset="img/live/space-office-900.jpg 900w" sizes="(max-width:900px) 92vw, 30vw" alt="オフィス空間に掛けた作品のイメージ" loading="lazy" width="900" height="600"><figcaption></figcaption></figure>
+<figure><img src="img/live/space-home-900.jpg" srcset="img/live/space-home-900.jpg 900w" sizes="(max-width:900px) 92vw, 30vw" alt="住空間に掛けた作品のイメージ" loading="lazy" width="900" height="600"></figure><figure><img src="img/live/space-cafe-900.jpg" srcset="img/live/space-cafe-900.jpg 900w" sizes="(max-width:900px) 92vw, 30vw" alt="店舗空間に掛けた作品のイメージ" loading="lazy" width="900" height="600"></figure><figure><img src="img/live/space-office-900.jpg" srcset="img/live/space-office-900.jpg 900w" sizes="(max-width:900px) 92vw, 30vw" alt="オフィス空間に掛けた作品のイメージ" loading="lazy" width="900" height="600"></figure>
   </div>
 </section>
 
