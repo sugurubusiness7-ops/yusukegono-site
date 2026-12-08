@@ -54,18 +54,18 @@ body.en [lang=ja],body:not(.en) [lang=en]{display:none!important}
   background:radial-gradient(closest-side,rgba(var(--c),.42),rgba(var(--c),.17) 42%,rgba(var(--c),.05) 62%,transparent 76%)}
 
 /* opening */
-.open{min-height:100svh;display:flex;flex-direction:column;padding-block:calc(var(--nav) + 4vh) 3vh}
-.open h1{font-size:clamp(40px,8.2vw,132px);font-weight:400;letter-spacing:-.04em;line-height:.9}
-.open .in{width:fit-content;max-width:100%;margin:clamp(20px,3.5vh,48px) auto 0}
-.open .in img{max-height:50svh;width:auto;max-width:100%;object-fit:contain;box-shadow:0 0 110px 18px rgba(var(--c),.26),0 40px 90px -34px rgba(0,0,0,.9)}
+.open{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-block:calc(var(--nav) + 3vh) 5vh}
+.open .row{display:grid;grid-template-columns:minmax(200px,21%) minmax(0,1fr);gap:clamp(30px,3.6vw,62px);align-items:end}
+.open h1{font-size:clamp(36px,4.7vw,78px);font-weight:400;letter-spacing:-.035em;line-height:.95}
+.open .in{width:fit-content;max-width:100%;margin:0 auto}
+.open .in img{max-height:76svh;width:auto;max-width:100%;object-fit:contain;box-shadow:0 0 110px 18px rgba(var(--c),.26),0 40px 90px -34px rgba(0,0,0,.9)}
 .open button{all:unset;cursor:zoom-in;display:block;max-width:100%}
 .open .label{display:flex;align-items:flex-end;justify-content:space-between;gap:18px 40px;margin-top:clamp(14px,2vh,24px);padding-top:14px;border-top:1px solid var(--line)}
 .open h2{font-size:clamp(17px,1.75vw,26px);font-weight:400;line-height:1.38;letter-spacing:-.01em;max-width:24em}
 .open .alt{display:block;font-size:clamp(12px,.95vw,14px);color:var(--dim);line-height:1.5;margin-top:6px}
 .open .yr{font-size:clamp(12.5px,1vw,14px);font-variant-numeric:tabular-nums;color:var(--dim);white-space:nowrap}
-@media(max-width:760px){.open{justify-content:center}.open .in img{max-height:40svh}.open .label{flex-direction:column;align-items:flex-start;gap:6px}.open .cue{margin-top:clamp(30px,7vh,64px)}}
-.cue{margin-top:auto;padding-top:clamp(18px,2.5vh,36px);font-size:12px;letter-spacing:.22em;color:var(--dim);display:flex;align-items:center;gap:13px}
-.cue::after{content:"";width:46px;height:1px;background:currentColor;animation:slide 2.6s ease-in-out infinite}
+@media(max-width:900px){.open .row{grid-template-columns:1fr;gap:clamp(18px,3vh,30px)}}
+@media(max-width:760px){.open .in img{max-height:48svh}.open .label{flex-direction:column;align-items:flex-start;gap:6px}}
 @keyframes slide{0%{transform:scaleX(0);transform-origin:left}45%{transform:scaleX(1);transform-origin:left}55%{transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
 
 /* a work */
@@ -82,6 +82,12 @@ html.js .w .in{opacity:0;transform:translateY(26px);transition:opacity 1s cubic-
 html.js .w.seen .in,html.js body.nomo .w .in{opacity:1;transform:none}
 
 /* chapter rule */
+.wh{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding-block:clamp(74px,12vh,150px) 0}
+.wh h2{font-size:clamp(21px,2vw,30px);font-weight:400;letter-spacing:-.01em}
+.wh p{font-size:14px;color:var(--dim);font-variant-numeric:tabular-nums}
+.more{padding-block:clamp(20px,4vh,54px) clamp(40px,7vh,90px);font-size:14.5px;color:var(--dim)}
+.more a{color:var(--on);border-bottom:1px solid var(--line)}
+.more a:hover{border-color:var(--on)}
 .era{display:flex;align-items:center;gap:20px;padding-block:clamp(36px,7vh,84px) 0;font-size:13px;letter-spacing:.18em;color:var(--dim);font-variant-numeric:tabular-nums}
 .era::after{content:"";flex:1;height:1px;background:var(--line)}
 
@@ -165,7 +171,8 @@ html.js .w.seen .in,html.js body.nomo .w .in{opacity:1;transform:none}
 </nav>
 
 <header class="open wrap lit" id="top" style="--c:247,139,30">
-  <h1>Yusuke&nbsp;Gono</h1>
+  <div class="row">
+  <h1>Yusuke Gono</h1>
   <div class="in">
     <button data-w="0" aria-label="向こう側の世界と、ここで待ち合わせる"><img src="img/art/meeting-1200.jpg?v=2" srcset="img/art/meeting-1200.jpg?v=2 1200w, img/art/meeting-2400.jpg?v=2 2400w" sizes="(max-width:900px) 92vw, 1100px" alt="向こう側の世界と、ここで待ち合わせる" fetchpriority="high"></button>
     <div class="label">
@@ -173,7 +180,7 @@ html.js .w.seen .in,html.js body.nomo .w .in{opacity:1;transform:none}
       <p class="yr">2026</p>
     </div>
   </div>
-  <p class="cue">SCROLL</p>
+  </div>
 </header>
 
 <main>
@@ -217,7 +224,12 @@ html.js .w.seen .in,html.js body.nomo .w .in{opacity:1;transform:none}
 </section>
 
 
-<div id="works"></div>
+<div class="wrap wh" id="works">
+  <h2><span lang="ja">主な作品</span><span lang="en">Selected works</span></h2>
+  <p>2018 — 2026</p>
+</div>
+<div id="idx"></div>
+<p class="more wrap"><span lang="ja">ほかの作品は Instagram で　</span><span lang="en">More work on Instagram　</span><a href="https://www.instagram.com/gonoyusuke/" target="_blank" rel="noopener">@gonoyusuke</a></p>
 </main>
 
 
@@ -304,8 +316,8 @@ const card=(w,i)=>{
     +'<div class="label"><h2><span lang="ja">'+esc(w.ja)+'</span><span lang="en">'+esc(w.en)+'</span>'
     +'<span class="alt" lang="ja">'+esc(w.en)+'</span></h2><p class="yr">'+w.y+'</p></div></div></section>';
 };
-let era=2026;
-$('#works').innerHTML=W.slice(1).map((w,i)=>card(w,i+1)).join('');
+let era=null;
+$('#idx').innerHTML=W.slice(1).map((w,i)=>card(w,i+1)).join('');
 
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.body.classList.add('nomo');
 else{const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
