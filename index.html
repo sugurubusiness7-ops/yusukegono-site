@@ -465,13 +465,13 @@ const film=$('#film'),reel=$('#reel');
 
 const box=$('#box'),pv=$('#pv');
 $('#go').onclick=()=>{pv.pause();box.classList.remove('pv');
-  if(!film.src)film.src=(innerWidth>=900?'/media/film-1080.mp4':'/media/film-720.mp4')+'?v=3';
+  if(!film.src)film.src=(innerWidth>=900?'/media/film-1080.mp4':'/media/film-720.mp4')+'?v=4';
   reel.classList.add('on');film.play().catch(()=>{})};
 /* a pointer resting on the frame wakes the film, the way a thumbnail does */
 if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   let hold=null;
   box.addEventListener('pointerenter',()=>{if(reel.classList.contains('on'))return;
-    hold=setTimeout(()=>{if(!pv.src)pv.src='/media/preview-960.mp4?v=3';
+    hold=setTimeout(()=>{if(!pv.src)pv.src='/media/preview-960.mp4?v=4';
       pv.play().then(()=>box.classList.add('pv')).catch(()=>{})},380)});
   box.addEventListener('pointerleave',()=>{clearTimeout(hold);box.classList.remove('pv');pv.pause()});
 }
