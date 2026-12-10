@@ -183,14 +183,14 @@ html.js .say.seen,html.js body.nomo .say{opacity:1;transform:none}
 .reel .box img,.reel .box video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center top}
 #pv{z-index:1;opacity:0;transition:opacity .55s ease}
 .box.pv #pv{opacity:1}
-.reel .box video#film{z-index:2;display:none}
+.reel .box #film{z-index:2;display:none}
 /* an overlay the size of the 16:9 frame, so marks sit on the picture and not on the control strip */
 .fr{position:absolute;inset:0 0 52px;z-index:3;pointer-events:none;transition:opacity .3s}
 .fr>*{pointer-events:auto}
 .dur{position:absolute;right:12px;bottom:calc(12.8% + 10px);padding:4px 7px;border-radius:4px;
   background:rgba(0,0,0,.74);font-size:12.5px;line-height:1.15;letter-spacing:.02em;font-variant-numeric:tabular-nums;color:#fff}
 .box.pv .dur{opacity:0;transition:opacity .35s}
-.reel.on .box video{display:block}
+.reel.on .box #film{display:block}
 .play{position:absolute;inset:0;margin:auto;width:clamp(76px,7.5vw,112px);height:clamp(76px,7.5vw,112px);border-radius:50%;border:1px solid rgba(255,255,255,.8);background:rgba(0,0,0,.2);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);cursor:pointer;display:grid;place-items:center;z-index:3;transition:background .25s,border-color .25s,transform .25s}
 .play::before{content:"";border-left:clamp(20px,2vw,28px) solid #fff;border-top:clamp(12px,1.2vw,17px) solid transparent;border-bottom:clamp(12px,1.2vw,17px) solid transparent;margin-left:9%}
 .play:hover{background:#fff;border-color:#fff;transform:scale(1.05)}
@@ -238,6 +238,19 @@ html.js .say.seen,html.js body.nomo .say{opacity:1;transform:none}
 .lb .ar:hover{color:#fff}
 .lb .p{left:max(8px,2vw)}.lb .n{right:max(8px,2vw)}
 @media(max-width:640px){.lb .ar{top:auto;bottom:12px;translate:0}.lb .p{left:28%}.lb .n{right:28%}}
+/* 横に倒したとき：高さが足りないので余白を削り、映像にまわす */
+@media (orientation:landscape) and (max-height:540px){
+  :root{--nav:46px}
+  .reel{padding:calc(var(--nav) + 2vh) var(--gut) 4vh}
+  .reel .box{width:min(1480px,100%,calc((100svh - var(--nav) - 6vh - 44px) * 16 / 9));padding-bottom:44px}
+  .fr{inset:0 0 44px}
+  .reel .cap{position:static;padding-top:12px;justify-content:center;gap:6px 28px}
+  .exh-open .in{padding-top:calc(var(--nav) + 8vh);padding-bottom:clamp(22px,5vh,44px)}
+  .open{padding-block:calc(var(--nav) + 4vh) 5vh}
+  .w{padding-block:clamp(34px,7vh,80px) clamp(34px,7vh,80px)}
+  .say{padding-block:clamp(40px,9vh,110px) clamp(40px,9vh,110px)}
+  .bleed{height:86svh}.trip{height:70svh}
+}
 @media(max-width:760px){
   .reel{min-height:auto;padding:12vh 0 11vh}
   .reel .box{width:100%}
@@ -412,6 +425,9 @@ html.js .say.seen,html.js body.nomo .say{opacity:1;transform:none}
 <script>
 {
 document.documentElement.classList.add('js');
+/* リロードは先頭から。アンカー付きで開いたときだけ位置を尊重する */
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+if(!location.hash){scrollTo(0,0);addEventListener('load',()=>scrollTo(0,0),{once:true})}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -476,7 +492,11 @@ const links=$$('.nav ul a'),secs=links.map(a=>document.querySelector(a.getAttrib
 const tick=()=>{let cur=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<innerHeight*.4)cur=i});
   links.forEach((a,i)=>a.classList.toggle('on',i===cur))};
 const past=()=>document.body.classList.toggle('past',scrollY>innerHeight*.55);
-addEventListener('scroll',()=>{tick();past()},{passive:true});tick();past();
+const sync=()=>{tick();past()};
+addEventListener('scroll',sync,{passive:true});
+addEventListener('resize',sync,{passive:true});
+addEventListener('orientationchange',()=>setTimeout(sync,250));
+sync();
 
 /* share */
 {const sh=$('#sh');
