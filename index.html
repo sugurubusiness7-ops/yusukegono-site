@@ -161,11 +161,9 @@ html.js .say.seen,html.js body.nomo .say{opacity:1;transform:none}
 
 /* exhibition — the chapter that carries the achievement */
 .exh{position:relative}
-.exh-open{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:#000}
-.bed,.bed video,.bed img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.bed picture{display:contents}
-.bed::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0,rgba(0,0,0,.08) 26%,rgba(0,0,0,.25) 52%,rgba(0,0,0,.92) 100%)}
-.exh-open .in{position:relative;z-index:2;width:100%;padding-bottom:clamp(46px,8vh,96px);padding-top:calc(var(--nav) + 22vh)}
+.exh-open{min-height:74svh;display:flex;align-items:center;background:var(--ink)}
+.exh-open .in{width:100%;padding-block:calc(var(--nav) + 10vh) clamp(46px,9vh,100px)}
+.exh-open .in>*{max-width:22em}
 .kick{font-size:13px;letter-spacing:.2em;margin-bottom:clamp(14px,2vh,22px);font-variant-numeric:tabular-nums}
 .exh h2{font-size:clamp(36px,6.4vw,94px);font-weight:400;letter-spacing:-.032em;line-height:1}
 .exh .foot{display:flex;flex-wrap:wrap;gap:10px 44px;margin-top:clamp(26px,4vh,48px);padding-top:20px;border-top:1px solid var(--line);font-size:14.5px}
@@ -241,11 +239,12 @@ html.js .say.seen,html.js body.nomo .say{opacity:1;transform:none}
 /* 横に倒したとき：高さが足りないので余白を削り、映像にまわす */
 @media (orientation:landscape) and (max-height:540px){
   :root{--nav:46px}
+  .exh-open{min-height:auto}
   .reel{padding:calc(var(--nav) + 2vh) var(--gut) 4vh}
   .reel .box{width:min(1480px,100%,calc((100svh - var(--nav) - 6vh - 44px) * 16 / 9));padding-bottom:44px}
   .fr{inset:0 0 44px}
   .reel .cap{position:static;padding-top:12px;justify-content:center;gap:6px 28px}
-  .exh-open .in{padding-top:calc(var(--nav) + 8vh);padding-bottom:clamp(22px,5vh,44px)}
+  .exh-open .in{padding-block:calc(var(--nav) + 6vh) clamp(22px,5vh,44px)}
   .open{padding-block:calc(var(--nav) + 4vh) 5vh}
   .w{padding-block:clamp(34px,7vh,80px) clamp(34px,7vh,80px)}
   .say{padding-block:clamp(40px,9vh,110px) clamp(40px,9vh,110px)}
@@ -297,7 +296,6 @@ html.js .say.seen,html.js body.nomo .say{opacity:1;transform:none}
 
 <section class="exh" id="exhibition" aria-labelledby="h-ex">
   <div class="exh-open">
-    <div class="bed" id="bed"><picture><source media="(min-width:901px)" srcset="/img/ex-bed.jpg"><img src="/img/ex-bed-900.jpg" srcset="/img/ex-bed-900.jpg 900w, /img/ex-bed-1512.jpg 1512w" sizes="100vw" alt="" fetchpriority="low"></picture></div>
     <div class="in wrap">
       <p class="kick"><span lang="ja">個展　2026</span><span lang="en">Solo exhibition · 2026</span></p>
       <h2 id="h-ex"><span lang="ja">世界は繋がってゆく</span><span lang="en">The World Keeps Coming Together</span></h2>
@@ -463,15 +461,7 @@ lb.addEventListener('click',e=>{if(e.target===lb)shut()});
 addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;
   if(e.key==='Escape')shut();if(e.key==='ArrowRight')show(at+1);if(e.key==='ArrowLeft')show(at-1)});
 
-/* the room: a silent loop of the temple, fetched only when you reach it */
-const ex=$('#exhibition'),bed=$('#bed'),film=$('#film'),reel=$('#reel');
-new IntersectionObserver((es,o)=>{es.forEach(e=>{if(!e.isIntersecting)return;o.disconnect();
-  if(innerWidth<900||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  const v=document.createElement('video');
-  v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.preload='auto';
-  v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');
-  v.src=(navigator.connection&&navigator.connection.saveData)?'/media/hero-960.mp4':'/media/hero-1920.mp4';
-  bed.appendChild(v);v.play().catch(()=>{})})},{rootMargin:'400px'}).observe(ex);
+const film=$('#film'),reel=$('#reel');
 
 const box=$('#box'),pv=$('#pv');
 $('#go').onclick=()=>{pv.pause();box.classList.remove('pv');
