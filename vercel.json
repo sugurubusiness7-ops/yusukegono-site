@@ -1,6 +1,7 @@
 {
-  "rewrites": [
-    { "source": "/en", "destination": "/index.html" },
-    { "source": "/en/", "destination": "/index.html" }
-  ]
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "",
+  "buildCommand": "node build.mjs",
+  "outputDirectory": "public",
+  "trailingSlash": true
 }

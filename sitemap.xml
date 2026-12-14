@@ -1,17 +1,242 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://yusukegono.com/</loc>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://yusukegono.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://yusukegono.com/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yusukegono.com/"/>
-    <lastmod>2026-12-08</lastmod>
+    <image:image><image:loc>https://yusukegono.com/img/art/meeting-2400.jpg</image:loc></image:image>
+    <image:image><image:loc>https://yusukegono.com/img/art/nature-2400.jpg</image:loc></image:image>
+    <image:image><image:loc>https://yusukegono.com/img/art/ninna-love-2400.jpg</image:loc></image:image>
+    <image:image><image:loc>https://yusukegono.com/img/art/yet-to-meet-2400.jpg</image:loc></image:image>
+    <image:image><image:loc>https://yusukegono.com/img/art/love-shape-2400.jpg</image:loc></image:image>
+    <image:image><image:loc>https://yusukegono.com/img/art/akhenaten-2400.jpg</image:loc></image:image>
+    <image:image><image:loc>https://yusukegono.com/img/art/ars-longa-2400.jpg</image:loc></image:image>
+    <image:image><image:loc>https://yusukegono.com/img/art/fuji-2400.jpg</image:loc></image:image>
+    <image:image><image:loc>https://yusukegono.com/img/art/moon-2400.jpg</image:loc></image:image>
+    <image:image><image:loc>https://yusukegono.com/img/art/blue-planet-2400.jpg</image:loc></image:image>
+    <image:image><image:loc>https://yusukegono.com/img/art/small-lives-2400.jpg</image:loc></image:image>
+    <image:image><image:loc>https://yusukegono.com/img/live/live-wall-900.jpg</image:loc></image:image>
+    <image:image><image:loc>https://yusukegono.com/img/live/live-table-1700.jpg</image:loc></image:image>
+    <image:image><image:loc>https://yusukegono.com/img/live/space-cafe-900.jpg</image:loc></image:image>
+    <image:image><image:loc>https://yusukegono.com/img/live/noshi-orei-1400.jpg</image:loc></image:image>
+    <image:image><image:loc>https://yusukegono.com/img/live/noshi-uchiiwai-1400.jpg</image:loc></image:image>
+    <image:image><image:loc>https://yusukegono.com/img/live/noshi-kotobuki-1400.jpg</image:loc></image:image>
+    <image:image><image:loc>https://yusukegono.com/img/ex-easels-2400.jpg</image:loc></image:image>
+    <image:image><image:loc>https://yusukegono.com/img/room-fusuma-1600.jpg</image:loc></image:image>
+    <image:image><image:loc>https://yusukegono.com/img/ex-artist-2400.jpg</image:loc></image:image>
+    <image:image><image:loc>https://yusukegono.com/img/ex-room-2400.jpg</image:loc></image:image>
+    <image:image><image:loc>https://yusukegono.com/img/ex-engawa-2400.jpg</image:loc></image:image>
+    <image:image><image:loc>https://yusukegono.com/img/yusuke-engawa-1600.jpg</image:loc></image:image>
+    <image:image><image:loc>https://yusukegono.com/img/layer-2800.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://yusukegono.com/works/nature/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yusukegono.com/works/nature/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yusukegono.com/en/works/nature/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yusukegono.com/works/nature/"/>
+    <image:image><image:loc>https://yusukegono.com/img/art/nature-2400.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://yusukegono.com/works/ninna-love/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yusukegono.com/works/ninna-love/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yusukegono.com/en/works/ninna-love/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yusukegono.com/works/ninna-love/"/>
+    <image:image><image:loc>https://yusukegono.com/img/art/ninna-love-2400.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://yusukegono.com/works/yet-to-meet/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yusukegono.com/works/yet-to-meet/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yusukegono.com/en/works/yet-to-meet/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yusukegono.com/works/yet-to-meet/"/>
+    <image:image><image:loc>https://yusukegono.com/img/art/yet-to-meet-2400.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://yusukegono.com/works/love-shape/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yusukegono.com/works/love-shape/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yusukegono.com/en/works/love-shape/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yusukegono.com/works/love-shape/"/>
+    <image:image><image:loc>https://yusukegono.com/img/art/love-shape-2400.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://yusukegono.com/works/meeting/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yusukegono.com/works/meeting/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yusukegono.com/en/works/meeting/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yusukegono.com/works/meeting/"/>
+    <image:image><image:loc>https://yusukegono.com/img/art/meeting-2400.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://yusukegono.com/works/akhenaten/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yusukegono.com/works/akhenaten/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yusukegono.com/en/works/akhenaten/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yusukegono.com/works/akhenaten/"/>
+    <image:image><image:loc>https://yusukegono.com/img/art/akhenaten-2400.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://yusukegono.com/works/ars-longa/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yusukegono.com/works/ars-longa/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yusukegono.com/en/works/ars-longa/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yusukegono.com/works/ars-longa/"/>
+    <image:image><image:loc>https://yusukegono.com/img/art/ars-longa-2400.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://yusukegono.com/works/fuji/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yusukegono.com/works/fuji/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yusukegono.com/en/works/fuji/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yusukegono.com/works/fuji/"/>
+    <image:image><image:loc>https://yusukegono.com/img/art/fuji-2400.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://yusukegono.com/works/moon/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yusukegono.com/works/moon/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yusukegono.com/en/works/moon/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yusukegono.com/works/moon/"/>
+    <image:image><image:loc>https://yusukegono.com/img/art/moon-2400.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://yusukegono.com/works/blue-planet/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yusukegono.com/works/blue-planet/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yusukegono.com/en/works/blue-planet/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yusukegono.com/works/blue-planet/"/>
+    <image:image><image:loc>https://yusukegono.com/img/art/blue-planet-2400.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://yusukegono.com/works/small-lives/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yusukegono.com/works/small-lives/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yusukegono.com/en/works/small-lives/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yusukegono.com/works/small-lives/"/>
+    <image:image><image:loc>https://yusukegono.com/img/art/small-lives-2400.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://yusukegono.com/en/</loc>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://yusukegono.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://yusukegono.com/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yusukegono.com/"/>
-    <lastmod>2026-12-08</lastmod>
+    <image:image><image:loc>https://yusukegono.com/img/art/meeting-2400.jpg</image:loc></image:image>
+    <image:image><image:loc>https://yusukegono.com/img/art/nature-2400.jpg</image:loc></image:image>
+    <image:image><image:loc>https://yusukegono.com/img/art/ninna-love-2400.jpg</image:loc></image:image>
+    <image:image><image:loc>https://yusukegono.com/img/art/yet-to-meet-2400.jpg</image:loc></image:image>
+    <image:image><image:loc>https://yusukegono.com/img/art/love-shape-2400.jpg</image:loc></image:image>
+    <image:image><image:loc>https://yusukegono.com/img/art/akhenaten-2400.jpg</image:loc></image:image>
+    <image:image><image:loc>https://yusukegono.com/img/art/ars-longa-2400.jpg</image:loc></image:image>
+    <image:image><image:loc>https://yusukegono.com/img/art/fuji-2400.jpg</image:loc></image:image>
+    <image:image><image:loc>https://yusukegono.com/img/art/moon-2400.jpg</image:loc></image:image>
+    <image:image><image:loc>https://yusukegono.com/img/art/blue-planet-2400.jpg</image:loc></image:image>
+    <image:image><image:loc>https://yusukegono.com/img/art/small-lives-2400.jpg</image:loc></image:image>
+    <image:image><image:loc>https://yusukegono.com/img/live/live-wall-900.jpg</image:loc></image:image>
+    <image:image><image:loc>https://yusukegono.com/img/live/live-table-1700.jpg</image:loc></image:image>
+    <image:image><image:loc>https://yusukegono.com/img/live/space-cafe-900.jpg</image:loc></image:image>
+    <image:image><image:loc>https://yusukegono.com/img/live/noshi-orei-1400.jpg</image:loc></image:image>
+    <image:image><image:loc>https://yusukegono.com/img/live/noshi-uchiiwai-1400.jpg</image:loc></image:image>
+    <image:image><image:loc>https://yusukegono.com/img/live/noshi-kotobuki-1400.jpg</image:loc></image:image>
+    <image:image><image:loc>https://yusukegono.com/img/ex-easels-2400.jpg</image:loc></image:image>
+    <image:image><image:loc>https://yusukegono.com/img/room-fusuma-1600.jpg</image:loc></image:image>
+    <image:image><image:loc>https://yusukegono.com/img/ex-artist-2400.jpg</image:loc></image:image>
+    <image:image><image:loc>https://yusukegono.com/img/ex-room-2400.jpg</image:loc></image:image>
+    <image:image><image:loc>https://yusukegono.com/img/ex-engawa-2400.jpg</image:loc></image:image>
+    <image:image><image:loc>https://yusukegono.com/img/yusuke-engawa-1600.jpg</image:loc></image:image>
+    <image:image><image:loc>https://yusukegono.com/img/layer-2800.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://yusukegono.com/en/works/nature/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yusukegono.com/works/nature/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yusukegono.com/en/works/nature/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yusukegono.com/works/nature/"/>
+    <image:image><image:loc>https://yusukegono.com/img/art/nature-2400.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://yusukegono.com/en/works/ninna-love/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yusukegono.com/works/ninna-love/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yusukegono.com/en/works/ninna-love/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yusukegono.com/works/ninna-love/"/>
+    <image:image><image:loc>https://yusukegono.com/img/art/ninna-love-2400.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://yusukegono.com/en/works/yet-to-meet/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yusukegono.com/works/yet-to-meet/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yusukegono.com/en/works/yet-to-meet/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yusukegono.com/works/yet-to-meet/"/>
+    <image:image><image:loc>https://yusukegono.com/img/art/yet-to-meet-2400.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://yusukegono.com/en/works/love-shape/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yusukegono.com/works/love-shape/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yusukegono.com/en/works/love-shape/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yusukegono.com/works/love-shape/"/>
+    <image:image><image:loc>https://yusukegono.com/img/art/love-shape-2400.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://yusukegono.com/en/works/meeting/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yusukegono.com/works/meeting/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yusukegono.com/en/works/meeting/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yusukegono.com/works/meeting/"/>
+    <image:image><image:loc>https://yusukegono.com/img/art/meeting-2400.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://yusukegono.com/en/works/akhenaten/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yusukegono.com/works/akhenaten/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yusukegono.com/en/works/akhenaten/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yusukegono.com/works/akhenaten/"/>
+    <image:image><image:loc>https://yusukegono.com/img/art/akhenaten-2400.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://yusukegono.com/en/works/ars-longa/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yusukegono.com/works/ars-longa/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yusukegono.com/en/works/ars-longa/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yusukegono.com/works/ars-longa/"/>
+    <image:image><image:loc>https://yusukegono.com/img/art/ars-longa-2400.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://yusukegono.com/en/works/fuji/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yusukegono.com/works/fuji/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yusukegono.com/en/works/fuji/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yusukegono.com/works/fuji/"/>
+    <image:image><image:loc>https://yusukegono.com/img/art/fuji-2400.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://yusukegono.com/en/works/moon/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yusukegono.com/works/moon/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yusukegono.com/en/works/moon/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yusukegono.com/works/moon/"/>
+    <image:image><image:loc>https://yusukegono.com/img/art/moon-2400.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://yusukegono.com/en/works/blue-planet/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yusukegono.com/works/blue-planet/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yusukegono.com/en/works/blue-planet/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yusukegono.com/works/blue-planet/"/>
+    <image:image><image:loc>https://yusukegono.com/img/art/blue-planet-2400.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://yusukegono.com/en/works/small-lives/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yusukegono.com/works/small-lives/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yusukegono.com/en/works/small-lives/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yusukegono.com/works/small-lives/"/>
+    <image:image><image:loc>https://yusukegono.com/img/art/small-lives-2400.jpg</image:loc></image:image>
   </url>
 </urlset>
